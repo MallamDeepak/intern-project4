@@ -1,0 +1,60 @@
+# ============================================================
+#  Ayush EduVibe — Root Security .htaccess
+#  Applied to ALL requests on the domain
+# ============================================================
+
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always set X-Frame-Options "DENY"
+
+    # Prevent MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # XSS protection for older browsers
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Referrer policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Content Security Policy — prevents XSS and data injection attacks
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none';"
+
+    # Permissions Policy — disable unused browser APIs
+    Header always set Permissions-Policy "camera=(), microphone=(), payment=(), geolocation=()"
+
+    # Remove server fingerprint headers
+    Header unset X-Powered-By
+    Header unset Server
+</IfModule>
+
+# ── Enable GZip compression ────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+</IfModule>
+
+# ── Browser caching for static assets ─────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css              "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/webp            "access plus 3 months"
+    ExpiresByType image/png             "access plus 3 months"
+    ExpiresByType image/jpeg            "access plus 3 months"
+    ExpiresByType image/gif             "access plus 3 months"
+    ExpiresByType image/svg+xml         "access plus 3 months"
+</IfModule>
+
+# ── Disable directory listing ──────────────────────────────
+Options -Indexes
+
+# ── Block access to hidden files (dot-files except .htaccess) ─
+<FilesMatch "^\.(?!htaccess)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# ── Block direct access to documentation/config files ─────
+<FilesMatch "\.(md|txt|sql|log|sh|env|json|lock)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

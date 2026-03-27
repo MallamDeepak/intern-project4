@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work While You Study Abroad - AYUSH EDUVIBE</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --purple-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --blue-gradient: linear-gradient(135deg, #123B8C 0%, #0FB9C8 100%);
+            --soft-bg: #f8faff;
+            --wa-green: #25D366;
+        }
+
+        /* Hero Section Enhancements */
+        .jobs-hero {
+            position: relative;
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fe 50%, #ffffff 100%);
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .jobs-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Work Rules Info Box */
+        .rules-info-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .rule-card {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f0f0f0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .rule-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-10px);
+            border-color: transparent;
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.15);
+        }
+
+        .rule-card:hover::before {
+            opacity: 1;
+        }
+
+        .rule-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .rule-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+
+        .rule-card p {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* Sub-grids for Job Types */
+        .job-category-section {
+            margin-bottom: 5rem;
+        }
+
+        .job-category-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-size: 1.75rem;
+            color: #111827;
+        }
+
+        .job-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .job-btn-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.25rem 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .job-btn-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15, 185, 200, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        .job-btn-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+            color: var(--primary);
+        }
+
+        .job-btn-card:hover::before {
+            opacity: 1;
+        }
+
+        .job-btn-card span.icon {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #f0f7ff, #e0e7ff);
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            flex-shrink: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid white;
+            z-index: 2;
+        }
+
+        .job-btn-card:hover span.icon {
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: white;
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+            border-color: transparent;
+        }
+
+        /* Flag Cards */
+        .flag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .flag-card-horizontal {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: linear-gradient(145deg, #ffffff, #fdfdfd);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04), inset 0 2px 4px rgba(255, 255, 255, 1);
+            border: 1px solid #e2e8f0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .flag-card-horizontal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), #3b82f6);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .flag-card-horizontal:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(15, 185, 200, 0.15);
+            border-color: rgba(15, 185, 200, 0.4);
+        }
+
+        .flag-card-horizontal:hover::after {
+            opacity: 1;
+        }
+
+        .flag-icon-large {
+            font-size: 3.5rem;
+            flex-shrink: 0;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .flag-card-horizontal:hover .flag-icon-large {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .flag-card-text h4 {
+            margin: 0 0 6px 0;
+            font-size: 1.3rem;
+            color: #111827;
+            font-weight: 800;
+            font-family: 'Poppins', 'Inter', sans-serif;
+        }
+
+        .flag-card-text p {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+            opacity: 0.9;
+        }
+
+        /* Career Cards */
+        .career-btn-card {
+            background: #ffffff;
+            padding: 2.5rem 1.5rem;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03), inset 0 2px 4px rgba(255, 255, 255, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .career-btn-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #1e3a8a 0%, #06b6d4 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        .career-btn-card:hover {
+            border-color: transparent;
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(6, 182, 212, 0.3);
+        }
+
+        .career-btn-card:hover::before {
+            opacity: 1;
+        }
+
+        .career-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #f8faff, #f1f5f9);
+            width: 85px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            color: #1e3a8a;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            z-index: 1;
+            position: relative;
+        }
+
+        .career-btn-card:hover .career-icon {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            transform: rotate(10deg) scale(1.15);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .career-btn-card h4 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+            z-index: 1;
+            position: relative;
+            transition: color 0.3s ease;
+            font-family: 'Poppins', 'Inter', sans-serif;
+        }
+
+        .career-btn-card:hover h4 {
+            color: white;
+        }
+
+        /* Success Message Toast */
+        .return-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #111827;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .return-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .return-toast .check {
+            background: var(--wa-green);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        /* Checklist Box */
+        .highlight-checklist {
+            background: linear-gradient(145deg, #ffffff, #fdfdfd);
+            border-radius: 40px;
+            padding: 5rem 4rem 4rem;
+            border: 1px solid #eef2f6;
+            box-shadow: 0 30px 60px rgba(18, 59, 140, 0.05);
+            margin: 5rem 0;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .highlight-checklist::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(15, 185, 200, 0.05) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .highlight-checklist::before {
+            content: '📌';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            background: white;
+            padding: 15px;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f1f5f9;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+            line-height: 1;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .check-item {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #334155;
+            padding: 1.25rem 1.5rem;
+            background: white;
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #eef2f6;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .check-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: #10B981;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .check-item:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.1);
+            border-color: #10B981;
+            padding-left: 2rem;
+        }
+
+        .check-item:hover::before {
+            opacity: 1;
+        }
+
+        .check-icon {
+            color: #10B981;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            background: rgba(16, 185, 129, 0.1);
+            height: 40px;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .check-item:hover .check-icon {
+            background: #10B981;
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        @media (max-width: 768px) {
+            .highlight-checklist {
+                padding: 3rem 1.5rem;
+            }
+
+            .job-category-title {
+                font-size: 1.5rem;
+            }
+
+            .rules-info-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo" style="text-decoration: none; color: inherit;"><img
+                    src="assets/final_logo_transparent.png" alt="Ayush Eduvibe"
+                    class="nav-logo">AYUSH<span>EDUVIBE</span>
+            </a>
+            <button class="mobile-menu-btn">☰</button>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="study-abroad.html" class="nav-link">Study Abroad</a>
+                <a href="exams.html" class="nav-link">Exams</a>
+                <a href="jobs.html" class="nav-link active">Jobs</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="https://wa.me/916300810337?text=Hello,%20I%20want%20to%20book%20my%20Free%20Session."
+                    target="_blank" class="btn-consultation">
+                    👉 FREE CONSULTATION
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: Hero Banner -->
+    <section class="jobs-hero">
+        <div class="container">
+            <div class="jobs-hero-content">
+                <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem;">Work While You Study Abroad</h1>
+                <p class="hero-sub" style="font-size: 1.4rem; color: #4b5563; max-width: 700px; margin: 0 auto 3rem;">
+                    Earn while you learn and build a global career with post-study work rights.</p>
+                <div class="flex-center" style="flex-wrap: wrap; gap: 2rem;">
+                    <button class="btn-premium-cta" onclick="handleWhatsAppRedirect('Create My Free Resume')">
+                        <span class="btn-emoji">👉</span> Create My Free Resume
+                    </button>
+                    <a href="#job-options" style="text-decoration: none;">
+                        <button class="btn-premium-cta btn-premium-outline">
+                            <span class="btn-emoji">👉</span> Check Job Options
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Part-Time Jobs During Studies -->
+    <section class="section" id="job-options">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 style="font-size: 2.75rem;">Part-Time Jobs During Studies</h2>
+                <p style="color: #6b7280; font-size: 1.1rem; max-width: 600px; margin: 1rem auto;">Essential rules and
+                    opportunities for international students.</p>
+            </div>
+
+            <!-- Work Rules Info Box -->
+            <div class="rules-info-box">
+                <div class="rule-card">
+                    <span class="rule-icon">⏰</span>
+                    <h3>Hours Allowed</h3>
+                    <p>Standard allows up to <b>20 hours per week</b> during term time across most major destinations.
+                    </p>
+                </div>
+                <div class="rule-card">
+                    <span class="rule-icon">📅</span>
+                    <h3>Holidays</h3>
+                    <p>You can usually work <b>full-time (40+ hours)</b> during official university semester breaks.</p>
+                </div>
+                <div class="rule-card">
+                    <span class="rule-icon">📄</span>
+                    <h3>Visa Rules</h3>
+                    <p>Regulations vary; we help you navigate rules for <b>UK, USA, Canada, Australia, and Europe</b>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <div class="job-category-section">
+                    <h3 class="job-category-title">🎓 On-Campus Jobs</h3>
+                    <div class="job-type-grid">
+                        <button class="job-btn-card"
+                            onclick="handleWhatsAppRedirect('On-Campus: Library Assistant')"><span
+                                class="icon">📚</span> <span>Library Assistant</span></button>
+                        <button class="job-btn-card"
+                            onclick="handleWhatsAppRedirect('On-Campus: Teaching Assistant')"><span
+                                class="icon">👨‍🏫</span> <span>Teaching Assistant (TA)</span></button>
+                        <button class="job-btn-card"
+                            onclick="handleWhatsAppRedirect('On-Campus: Research Assistant')"><span
+                                class="icon">🧪</span> <span>Research Assistant (RA)</span></button>
+                        <button class="job-btn-card"
+                            onclick="handleWhatsAppRedirect('On-Campus: Student Ambassador')"><span
+                                class="icon">📢</span> <span>Student Ambassador</span></button>
+                        <button class="job-btn-card"
+                            onclick="handleWhatsAppRedirect('On-Campus: Cafeteria Staff')"><span class="icon">🍕</span>
+                            <span>Cafeteria Staff</span></button>
+                        <button class="job-btn-card" onclick="handleWhatsAppRedirect('On-Campus: Admin Support')"><span
+                                class="icon">📁</span> <span>Admin Support</span></button>
+                    </div>
+                </div>
+
+                <div class="job-category-section">
+                    <h3 class="job-category-title">🏙️ Off-Campus Jobs</h3>
+                    <div class="job-type-grid">
+                        <button class="job-btn-card" onclick="handleWhatsAppRedirect('Off-Campus: Retail Jobs')"><span
+                                class="icon">🛍️</span> <span>Retail Jobs</span></button>
+                        <button class="job-btn-card"
+                            onclick="handleWhatsAppRedirect('Off-Campus: Waiter/Barista')"><span class="icon">☕</span>
+                            <span>Waiter / Barista</span></button>
+                        <button class="job-btn-card" onclick="handleWhatsAppRedirect('Off-Campus: Tutoring')"><span
+                                class="icon">📖</span> <span>Tutoring</span></button>
+                        <button class="job-btn-card" onclick="handleWhatsAppRedirect('Off-Campus: Babysitting')"><span
+                                class="icon">👶</span> <span>Babysitting</span></button>
+                        <button class="job-btn-card"
+                            onclick="handleWhatsAppRedirect('Off-Campus: Delivery/Warehouse')"><span
+                                class="icon">🚚</span> <span>Delivery / Warehouse</span></button>
+                    </div>
+                </div>
+
+                <div class="job-category-section">
+                    <h3 class="job-category-title">💻 Online / Flexible Jobs</h3>
+                    <div class="job-type-grid">
+                        <button class="job-btn-card" onclick="handleWhatsAppRedirect('Online: Freelancing')"><span
+                                class="icon">✍️</span> <span>Freelancing</span></button>
+                        <button class="job-btn-card" onclick="handleWhatsAppRedirect('Online: Online Tutoring')"><span
+                                class="icon">🎥</span> <span>Online Tutoring</span></button>
+                        <button class="job-btn-card" onclick="handleWhatsAppRedirect('Online: Virtual Assistant')"><span
+                                class="icon">👩‍💻</span> <span>Virtual Assistant</span></button>
+                        <button class="job-btn-card" onclick="handleWhatsAppRedirect('Online: Content Creation')"><span
+                                class="icon">📱</span> <span>Content Creation</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button class="btn-premium-cta" style="margin-top: 1rem;"
+                    onclick="handleWhatsAppRedirect('Find More Job Opportunities')">
+                    <span class="btn-emoji">🚀</span> Find More Opportunities
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Full-Time Jobs After Graduation -->
+    <section class="section"
+        style="background: #f8fbff; border-top: 1px solid #eef2f6; border-bottom: 1px solid #eef2f6;">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 style="font-size: 2.75rem;">Work Full-Time After Graduation</h2>
+                <p style="color: #6b7280; font-size: 1.1rem; max-width: 600px; margin: 1rem auto;">Stay back and build
+                    your legacy with post-study work visas.</p>
+            </div>
+
+            <div class="premium-visa-grid">
+                <!-- USA -->
+                <button class="premium-visa-card" onclick="handleWhatsAppRedirect('Visa Info: USA OPT')">
+                    <img src="assets/us.png" alt="US Flag" class="visa-flag-img">
+                    <div class="visa-card-text">
+                        <h4>United States</h4>
+                        <p class="visa-type">OPT (Optional Practical Training)</p>
+                    </div>
+                </button>
+
+                <!-- Canada -->
+                <button class="premium-visa-card" onclick="handleWhatsAppRedirect('Visa Info: Canada PGWP')">
+                    <img src="assets/ca.webp" alt="Canada Flag" class="visa-flag-img">
+                    <div class="visa-card-text">
+                        <h4>Canada</h4>
+                        <p class="visa-type">Post-Graduation Work Permit (PGWP)</p>
+                    </div>
+                </button>
+
+                <!-- UK -->
+                <button class="premium-visa-card" onclick="handleWhatsAppRedirect('Visa Info: UK Graduate Route')">
+                    <img src="assets/gb.webp" alt="UK Flag" class="visa-flag-img">
+                    <div class="visa-card-text">
+                        <h4>United Kingdom</h4>
+                        <p class="visa-type">Graduate Route (2-3 Years)</p>
+                    </div>
+                </button>
+
+                <!-- Australia -->
+                <button class="premium-visa-card"
+                    onclick="handleWhatsAppRedirect('Visa Info: Australia Temporary Graduate')">
+                    <img src="assets/au.webp" alt="Australia Flag" class="visa-flag-img">
+                    <div class="visa-card-text">
+                        <h4>Australia</h4>
+                        <p class="visa-type">Temporary Graduate Visa</p>
+                    </div>
+                </button>
+
+                <!-- Germany -->
+                <button class="premium-visa-card" onclick="handleWhatsAppRedirect('Visa Info: Germany Job Seeker')">
+                    <img src="assets/de.webp" alt="Germany Flag" class="visa-flag-img">
+                    <div class="visa-card-text">
+                        <h4>Germany</h4>
+                        <p class="visa-type">Job Seeker Visa</p>
+                    </div>
+                </button>
+            </div>
+
+            <div class="mt-5">
+                <h3 class="text-center mb-4" style="font-size: 2rem;">💼 Popular Career Options</h3>
+                <div class="grid grid-3">
+                    <button class="career-btn-card" onclick="handleWhatsAppRedirect('Career: Software Developer')">
+                        <div class="career-icon">💻</div>
+                        <h4 style="font-size: 1.25rem;">Software Developer</h4>
+                    </button>
+                    <button class="career-btn-card" onclick="handleWhatsAppRedirect('Career: Business Analyst')">
+                        <div class="career-icon">📊</div>
+                        <h4 style="font-size: 1.25rem;">Business Analyst</h4>
+                    </button>
+                    <button class="career-btn-card" onclick="handleWhatsAppRedirect('Career: Digital Marketer')">
+                        <div class="career-icon">🎯</div>
+                        <h4 style="font-size: 1.25rem;">Digital Marketer</h4>
+                    </button>
+                    <button class="career-btn-card" onclick="handleWhatsAppRedirect('Career: Finance Roles')">
+                        <div class="career-icon">🏦</div>
+                        <h4 style="font-size: 1.25rem;">Finance Roles</h4>
+                    </button>
+                    <button class="career-btn-card" onclick="handleWhatsAppRedirect('Career: Hospitality Management')">
+                        <div class="career-icon">🏨</div>
+                        <h4 style="font-size: 1.25rem;">Hospitality Management</h4>
+                    </button>
+                    <button class="career-btn-card" onclick="handleWhatsAppRedirect('Career: Healthcare Roles')">
+                        <div class="career-icon">🏥</div>
+                        <h4 style="font-size: 1.25rem;">Healthcare Roles</h4>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Important Things to Know -->
+    <section class="section">
+        <div class="container">
+            <div class="highlight-checklist">
+                <h2 class="text-center" style="font-size: 2.25rem;">Important Things to Know</h2>
+                <div class="checklist-grid">
+                    <div class="check-item"><span class="check-icon">✔</span> Always check visa rules for your
+                        destination</div>
+                    <div class="check-item"><span class="check-icon">✔</span> Understand work hour limits clearly</div>
+                    <div class="check-item"><span class="check-icon">✔</span> Improve English & communication skills
+                    </div>
+                    <div class="check-item"><span class="check-icon">✔</span> Professional certifications improve job
+                        chances</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: FREE RESUME CTA -->
+    <section class="section" id="resume-form-section" style="background: #fdfdfd; padding: 6rem 0;">
+        <div class="container">
+            <div class="resume-section" id="resume-form"
+                style="background: linear-gradient(145deg, #1e1b4b 0%, #312e81 100%); padding: clamp(2rem, 8vw, 5rem) clamp(1.5rem, 5vw, 4rem); border-radius: 40px; position: relative; overflow: hidden; box-shadow: 0 40px 100px rgba(30, 27, 75, 0.3);">
+                <!-- Animated Background Blob -->
+                <div
+                    style="position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: rgba(15, 185, 200, 0.1); border-radius: 50%; filter: blur(60px); animation: floatPill 6s ease-in-out infinite;">
+                </div>
+
+                <div class="resume-content"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 4rem; align-items: center; position: relative; z-index: 2;">
+                    <div class="resume-form-side">
+                        <div
+                            style="display: inline-block; padding: 6px 16px; background: rgb(239, 133, 4); color: #ffffff; border-radius: 100px; font-weight: 700; font-size: 0.85rem; margin-bottom: 1.5rem; border: 1px solid rgba(246, 248, 249, 0.974);">
+                            FREE RESUME</div>
+                        <h2
+                            style="color: white; font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; line-height: 1.1; font-weight: 800;">
+                            Get Your <span style="color: #0FB9C8;">Professional</span> Resume Today</h2>
+                        <p
+                            style="color: rgba(255,255,255,0.8); font-size: 1.15rem; margin-bottom: 2.5rem; line-height: 1.6; max-width: 500px;">
+                            Our HR experts create ATS-friendly resumes that help international students land interviews
+                            3x faster. Join 500+ Students Placed Globally.</p>
+
+                        <div class="resume-form-container"
+                            style="background: white; padding: 2.5rem; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.2);">
+                            <form action="#" onsubmit="handleResumeForm(event)">
+                                <div class="form-grid"
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                                    <div class="form-group">
+                                        <label class="form-label"
+                                            style="display: block; margin-bottom: 8px; font-weight: 700; color: #374151; font-size: 0.9rem;">Full
+                                            Name</label>
+                                        <input type="text" id="rn-name" class="form-input" placeholder="Enter Full Name"
+                                            style="width: 100%; padding: 14px; border: 2px solid #f1f5f9; border-radius: 12px; font-weight: 500; transition: all 0.3s;"
+                                            onfocus="this.style.borderColor='var(--primary)'; this.style.background='white';"
+                                            onblur="this.style.borderColor='#f1f5f9'; this.style.background='#f9fafb';"
+                                            required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label"
+                                            style="display: block; margin-bottom: 8px; font-weight: 700; color: #374151; font-size: 0.9rem;">Email
+                                            Address</label>
+                                        <input type="email" id="rn-email" class="form-input" placeholder="Enter Email"
+                                            style="width: 100%; padding: 14px; border: 2px solid #f1f5f9; border-radius: 12px; font-weight: 500;"
+                                            required>
+                                    </div>
+                                </div>
+                                <div class="form-grid"
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                                    <div class="form-group">
+                                        <label class="form-label"
+                                            style="display: block; margin-bottom: 8px; font-weight: 700; color: #374151; font-size: 0.9rem;">Phone
+                                            Number</label>
+                                        <input type="tel" id="rn-phone" class="form-input" placeholder="+91 Phone"
+                                            style="width: 100%; padding: 14px; border: 2px solid #f1f5f9; border-radius: 12px; font-weight: 500;"
+                                            required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label"
+                                            style="display: block; margin-bottom: 8px; font-weight: 700; color: #374151; font-size: 0.9rem;">Target
+                                            Country</label>
+                                        <select id="rn-country" class="form-select"
+                                            style="width: 100%; padding: 14px; border: 2px solid #f1f5f9; border-radius: 12px; font-weight: 600; cursor: pointer;">
+                                            <option>USA</option>
+                                            <option>UK</option>
+                                            <option>Canada</option>
+                                            <option>Australia</option>
+                                            <option>Germany</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-top: 1.5rem;">
+                                    <label class="form-label"
+                                        style="display: block; margin-bottom: 8px; font-weight: 700; color: #374151; font-size: 0.9rem;">Current
+                                        Course / Degree</label>
+                                    <input type="text" id="rn-degree" class="form-input"
+                                        placeholder="e.g. Master's in CS"
+                                        style="width: 100%; padding: 14px; border: 2px solid #f1f5f9; border-radius: 12px; font-weight: 500;"
+                                        required>
+                                </div>
+                                <div class="form-group" style="margin-top: 1.5rem;">
+                                    <label class="form-label"
+                                        style="display: block; margin-bottom: 8px; font-weight: 700; color: #374151; font-size: 0.9rem;">Upload
+                                        Documents (Optional)</label>
+
+                                    <!-- Hidden file input -->
+                                    <input type="file" id="rn-docs" multiple accept="image/*,.pdf,.doc,.docx"
+                                        style="display: none;" onchange="handleFileSelect(this)">
+
+                                    <!-- Drop Zone -->
+                                    <label for="rn-docs" class="upload-area" id="upload-drop-zone"
+                                        style="border: 2px dashed #e2e8f0; border-radius: 16px; padding: 2rem; text-align: center; background: #f9fafb; transition: all 0.3s; cursor: pointer; display: block;"
+                                        onmouseover="this.style.borderColor='var(--primary)'; this.style.background='#f0f7ff';"
+                                        onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f9fafb';">
+                                        <div id="upload-placeholder">
+                                            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">�</div>
+                                            <div
+                                                style="font-weight: 700; color: #1e1b4b; margin-bottom: 6px; font-size: 1rem;">
+                                                Click to Select Documents</div>
+                                            <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 8px;">(10th,
+                                                12th, Degree, Passport, etc.)</div>
+                                            <div
+                                                style="display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 5px 12px;">
+                                                <span style="font-size: 0.75rem; font-weight: 700; color: #1d4ed8;">💡
+                                                    Hold Ctrl (or ⌘ Cmd) to select 3, 5, 10+ files at once</span>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <!-- File List -->
+                                    <div id="file-list-container" style="display: none; margin-top: 1rem;">
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                            <span id="file-count"
+                                                style="font-weight: 700; color: #1e1b4b; font-size: 0.9rem;">0 file(s)
+                                                selected</span>
+                                            <label for="rn-docs"
+                                                style="font-size: 0.82rem; color: var(--primary); font-weight: 600; cursor: pointer; text-decoration: underline;">+
+                                                Add More</label>
+                                        </div>
+                                        <ul id="file-list"
+                                            style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div style="width: 100%; margin-top: 2rem;">
+                                    <button type="submit" class="btn-premium-cta"
+                                        style="width: 100%; padding: 1.25rem 2rem; font-size: 1.3rem;">
+                                        <span class="btn-emoji" style="font-size: 1.5rem;">👉</span> Get Started On
+                                        WhatsApp
+                                    </button>
+                                </div>
+                                <div
+                                    style="margin-top: 1.5rem; text-align: center; color: #9ca3af; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <span style="color: #10B981;">●</span> No Credit Card Required <span
+                                        style="color: #10B981;">●</span> Fast Delivery
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="resume-image" style="perspective: 1000px;">
+                        <div style="position: relative; transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); transform-style: preserve-3d;"
+                            onmouseover="this.style.transform='rotateY(-8deg) rotateX(4deg) scale(1.05)';"
+                            onmouseout="this.style.transform='rotateY(0) rotateX(0) scale(1)';">
+                            <div
+                                style="position: absolute; inset: -20px; background: radial-gradient(circle, rgba(15, 185, 200, 0.3) 0%, transparent 70%); border-radius: 50%; z-index: -1;">
+                            </div>
+                            <!-- Resume Mockup (CSS + SVG, no external image needed) -->
+                            <div
+                                style="width:100%; border-radius:20px; box-shadow:0 50px 100px rgba(0,0,0,0.5); border:4px solid rgba(255,255,255,0.12); background:#fff; padding:28px 24px; font-family:'Segoe UI',sans-serif;">
+                                <!-- Header -->
+                                <div style="border-bottom:2px solid #0FB9C8; padding-bottom:14px; margin-bottom:16px;">
+                                    <div style="font-size:1.15rem; font-weight:800; color:#1e1b4b; line-height:1.2;">
+                                        Rahul Sharma</div>
+                                    <div style="font-size:0.7rem; color:#6b7280; margin-top:3px;">📧 rahul@email.com
+                                        &nbsp;|&nbsp; 📱 +91 98765 43210 &nbsp;|&nbsp; 📍 Hyderabad, India</div>
+                                </div>
+                                <!-- Objective -->
+                                <div style="margin-bottom:12px;">
+                                    <div
+                                        style="font-size:0.7rem; font-weight:800; color:#0FB9C8; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:5px;">
+                                        Career Objective</div>
+                                    <div style="font-size:0.65rem; color:#4b5563; line-height:1.5;">Aspiring Data
+                                        Scientist seeking MS admission in UK/Canada to leverage analytical skills and
+                                        build a global career.</div>
+                                </div>
+                                <!-- Education -->
+                                <div style="margin-bottom:12px;">
+                                    <div
+                                        style="font-size:0.7rem; font-weight:800; color:#0FB9C8; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:5px;">
+                                        Education</div>
+                                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                        <div>
+                                            <div style="font-size:0.68rem; font-weight:700; color:#1e1b4b;">B.Tech –
+                                                Computer Science</div>
+                                            <div style="font-size:0.63rem; color:#6b7280;">JNTU Hyderabad</div>
+                                        </div>
+                                        <div style="font-size:0.63rem; color:#6b7280; white-space:nowrap;">2020 – 2024
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Skills -->
+                                <div style="margin-bottom:12px;">
+                                    <div
+                                        style="font-size:0.7rem; font-weight:800; color:#0FB9C8; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:6px;">
+                                        Skills</div>
+                                    <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                                        <span
+                                            style="background:#f0f7ff; color:#1e3a6e; font-size:0.6rem; padding:3px 9px; border-radius:20px; font-weight:600;">Python</span>
+                                        <span
+                                            style="background:#f0f7ff; color:#1e3a6e; font-size:0.6rem; padding:3px 9px; border-radius:20px; font-weight:600;">SQL</span>
+                                        <span
+                                            style="background:#f0f7ff; color:#1e3a6e; font-size:0.6rem; padding:3px 9px; border-radius:20px; font-weight:600;">Machine
+                                            Learning</span>
+                                        <span
+                                            style="background:#f0f7ff; color:#1e3a6e; font-size:0.6rem; padding:3px 9px; border-radius:20px; font-weight:600;">Tableau</span>
+                                        <span
+                                            style="background:#f0f7ff; color:#1e3a6e; font-size:0.6rem; padding:3px 9px; border-radius:20px; font-weight:600;">IELTS
+                                            7.5</span>
+                                    </div>
+                                </div>
+                                <!-- ATS badge -->
+                                <div
+                                    style="background:linear-gradient(90deg,#0FB9C8,#6366f1); border-radius:8px; padding:8px 14px; display:flex; align-items:center; gap:8px; margin-top:4px;">
+                                    <span style="font-size:0.85rem;">✅</span>
+                                    <div style="color:#fff; font-size:0.68rem; font-weight:700;">ATS-Optimised ·
+                                        Professionally Formatted</div>
+                                </div>
+                            </div>
+                            <!-- Floating Badge -->
+                            <div
+                                style="position: absolute; bottom: 20px; right: -20px; background: white; color: #111827; padding: 12px 20px; border-radius: 16px; font-weight: 800; box-shadow: 0 15px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; animation: floatPill 3s ease-in-out infinite;">
+                                <span style="font-size: 1.5rem;">⭐</span>
+                                <div>
+                                    <div style="font-size: 0.7rem; color: #6b7280; font-weight: 600;">SUCCESS RATE</div>
+                                    <div style="font-size: 1.1rem; color: var(--primary);">98.5%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="section text-center" style="padding-bottom: 0;">
+        <div class="container">
+            <div class="card"
+                style="background: var(--blue-gradient); color: white; border: none; padding: 5rem; border-radius: 40px; transform: translateY(60px); box-shadow: 0 40px 100px rgba(18, 59, 140, 0.2);">
+                <h2 style="color: white; font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to Start Your Global Journey?
+                </h2>
+                <p
+                    style="color: rgba(255,255,255,0.9); font-size: 1.25rem; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Book a free consultation with our experts and get your roadmap to success.</p>
+                <a href="https://wa.me/916300810337?text=Hello,%20I%20want%20to%20book%20my%20Free%20Session."
+                    target="_blank" class="btn-consultation">
+                    👉 FREE CONSULTATION
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <div class="footer-logo">AYUSH<span>EDUVIBE</span></div>
+                    <p class="footer-desc">Simplifying international education. From selecting your dream country to
+                        securing your global career, we guide you every step of the way.</p>
+
+                    <!-- Connect With Us Section -->
+                    <div class="footer-social-container">
+                        <h4>Connect With Us</h4>
+                        <div class="social-icons-row">
+                            <a href="https://www.facebook.com/share/16bSWCSe5X/" target="_blank"
+                                class="social-icon-link facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 5.05 3.75 9.21 8.65 9.89v-6.99H8.14V12h2.55V9.79c0-2.5 1.51-3.89 3.77-3.89 1.08 0 2.22.19 2.22.19v2.44h-1.25c-1.24 0-1.63.77-1.63 1.56V12h2.75l-.44 2.91h-2.31v6.99c4.9-.68 8.65-4.84 8.65-9.89 0-5.5-4.46-9.96-9.96-9.96z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/ayush_eduvibe_privatelimited?igsh=eWtjMXlhajhjMXI5"
+                                target="_blank" class="social-icon-link instagram" title="Instagram">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M7.75 2h8.5c3.18 0 5.75 2.57 5.75 5.75v8.5c0 3.18-2.57 5.75-5.75 5.75h-8.5c-3.18 0-5.75-2.57-5.75-5.75v-8.5c0-3.18 2.57-5.75 5.75-5.75zm0 1.5c-2.35 0-4.25 1.9-4.25 4.25v8.5c0 2.35 1.9 4.25 4.25 4.25h8.5c2.35 0 4.25-1.9 4.25-4.25v-8.5c0-2.35-1.9-4.25-4.25-4.25h-8.5zm8.5 2c.41 0 .75.34.75.75s-.34.75-.75.75-.75-.34-.75-.75.34-.75.75-.75zm-4.25 2.25c2.35 0 4.25 1.9 4.25 4.25s-1.9 4.25-4.25 4.25-4.25-1.9-4.25-4.25 1.9-4.25 4.25-4.25zm0 1.5c-1.52 0-2.75 1.23-2.75 2.75s1.23 2.75 2.75 2.75 2.75-1.23 2.75-2.75-1.23-2.75-2.75-2.75z" />
+                                </svg>
+                            </a>
+                            <a href="https://m.youtube.com/@AyushEduVibe" target="_blank"
+                                class="social-icon-link youtube" title="YouTube">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M23.5 6.19c-.27-1.03-1.08-1.83-2.11-2.11C19.5 3.54 12 3.54 12 3.54s-7.5 0-9.39.54c-1.03.28-1.84 1.08-2.11 2.11C0 8.08 0 12 0 12s0 3.92.51 5.81c.27 1.03 1.08 1.83 2.11 2.11 1.89.54 9.39.54 9.39.54s7.5 0 9.39-.54c1.03-.28 1.84-1.08 2.11-2.11.51-1.89.51-5.81.51-5.81s0-3.92-.51-5.81zM9.54 15.56V8.44L15.81 12l-6.27 3.56z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Links Section Wrapper -->
+                <div class="footer-links-wrapper">
+                    <!-- Resources -->
+                    <div class="footer-column">
+                        <h4>RESOURCES</h4>
+                        <ul>
+                            <li><a href="study-abroad.html">Countries</a></li>
+                            <li><a href="eligibility.html">Eligibility Tool</a></li>
+                            <li><a href="jobs.html">Career Paths</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Details -->
+                    <div class="footer-column contact-column">
+                        <h4>Contact Details</h4>
+                        <div class="contact-info">
+
+                            <!-- Location -->
+                            <div
+                                style="display:flex; align-items:flex-start; gap:8px; margin-bottom:14px; color:#9ca3af; font-size:0.9rem;">
+                                <span style="margin-top:2px;">📍</span>
+                                <span>Kokapet, Hyderabad</span>
+                            </div>
+
+                            <!-- Phone Highlight Card -->
+                            <a href="tel:+916300810337" class="footer-contact-card footer-contact-phone">
+                                <div class="footer-contact-icon" style="background: rgba(37,99,235,0.15);">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#60a5fa">
+                                        <path
+                                            d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V21a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.02z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div
+                                        style="font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">
+                                        Phone</div>
+                                    <div
+                                        style="font-size:0.95rem; font-weight:800; color:#ffffff; letter-spacing:0.3px;">
+                                        +91-6300810337</div>
+                                </div>
+                                <span class="footer-contact-arrow">→</span>
+                            </a>
+
+                            <!-- Email Highlight Card -->
+                            <a href="mailto:info@aevibe.in" class="footer-contact-card footer-contact-email">
+                                <div class="footer-contact-icon" style="background: rgba(16,185,129,0.15);">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#34d399">
+                                        <path
+                                            d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 2l-8 5-8-5h16zm0 12H4V9l8 5 8-5v9z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div
+                                        style="font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">
+                                        Email</div>
+                                    <div
+                                        style="font-size:0.9rem; font-weight:800; color:#ffffff; letter-spacing:0.3px;">
+                                        info@aevibe.in</div>
+                                </div>
+                                <span class="footer-contact-arrow">→</span>
+                            </a>
+
+                            <!-- WhatsApp Row -->
+                            <div class="whatsapp-inline">
+                                <span>Chat on</span>
+                                <a href="https://wa.me/916300810337" target="_blank" class="whatsapp-icon-link"
+                                    aria-label="Chat on WhatsApp">
+                                    <svg viewBox="0 0 24 24" fill="#25D366">
+                                        <path
+                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.393 0 12.03c0 2.123.554 4.197 1.607 6.002L0 24l6.117-1.605a11.803 11.803 0 005.925 1.586h.005c6.635 0 12.032-5.394 12.036-12.032A11.84 11.84 0 0020.464 3.488z" />
+                                    </svg>
+                                </a>
+                                <span style="color:#25D366; font-weight:700; letter-spacing:0.5px;">WhatsApp</span>
+                            </div>
+
+                            <!-- Business Hours -->
+                            <div
+                                style="margin-top:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:10px; padding:10px 12px;">
+                                <div
+                                    style="font-size:0.72rem; color:#9ca3af; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">
+                                    🕐 Business Hours</div>
+                                <div
+                                    style="font-size:0.82rem; color:#d1d5db; display:flex; justify-content:space-between;">
+                                    <span>Mon–Fri</span><span style="color:#fff; font-weight:600;">9:00AM –
+                                        6:30PM</span>
+                                </div>
+                                <div
+                                    style="font-size:0.82rem; color:#d1d5db; display:flex; justify-content:space-between; margin-top:4px;">
+                                    <span>Sat–Sun</span><span style="color:#fff; font-weight:600;">8:30AM –
+                                        3:30PM</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Map Card -->
+                    <div class="footer-map-section" style="padding-top: 5px;">
+                        <a href="https://share.google/eMYNKnAnYvx1q9sQ4" target="_blank" rel="noopener noreferrer"
+                            class="footer-map-card" title="View our location on Google Maps">
+                            <div class="footer-map-img-wrap">
+                                <img src="assets/location_map.png"
+                                    alt="EIPL Apila, Gandipet Main Rd, Kokapet, Hyderabad" class="footer-map-img">
+                            </div>
+                            <div class="footer-map-label">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" width="14" height="14">
+                                    <path
+                                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                                        fill="currentColor" />
+                                </svg>
+                                View on Google Maps
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/916300810337" target="_blank" class="floating-whatsapp"
+                    aria-label="Contact us on WhatsApp">
+                    <span class="wa-prompt"><span class="wa-online-dot"></span> Talk with Expert</span>
+                    <svg viewBox="0 0 24 24" class="whatsapp-logo-float" fill="#FFF">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.393 0 12.03c0 2.123.554 4.197 1.607 6.002L0 24l6.117-1.605a11.803 11.803 0 005.925 1.586h.005c6.635 0 12.032-5.394 12.036-12.032A11.84 11.84 0 0020.464 3.488z" />
+                    </svg>
+                </a>
+            </div>
+
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ayush EduVibe. Built for outcomes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Toast -->
+    <div id="success-toast" class="return-toast">
+        <div class="check">✓</div>
+        <span>Your Application is Received, Our HR team will contact you soon!</span>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Multi-file upload management
+        let selectedFiles = []; // holds File objects
+
+        function handleFileSelect(input) {
+            if (!input.files || input.files.length === 0) return;
+
+            // Merge new files with existing (avoid exact name+size duplicates)
+            Array.from(input.files).forEach(newFile => {
+                const isDuplicate = selectedFiles.some(
+                    f => f.name === newFile.name && f.size === newFile.size
+                );
+                if (!isDuplicate) selectedFiles.push(newFile);
+            });
+
+            // Reset native input so same file can be re-added after removal
+            input.value = '';
+
+            renderFileList();
+        }
+
+        function renderFileList() {
+            const placeholder = document.getElementById('upload-placeholder');
+            const listContainer = document.getElementById('file-list-container');
+            const fileList = document.getElementById('file-list');
+            const fileCount = document.getElementById('file-count');
+            const dropZone = document.getElementById('upload-drop-zone');
+
+            fileList.innerHTML = '';
+
+            if (selectedFiles.length === 0) {
+                placeholder.style.display = 'block';
+                dropZone.style.display = 'block';
+                listContainer.style.display = 'none';
+                return;
+            }
+
+            placeholder.style.display = 'none';
+            dropZone.style.display = 'none';
+            listContainer.style.display = 'block';
+            fileCount.innerText = `${selectedFiles.length} Document(s) Selected`;
+
+            selectedFiles.forEach((file, index) => {
+                const ext = file.name.split('.').pop().toUpperCase();
+                const sizeKB = (file.size / 1024).toFixed(0);
+                const li = document.createElement('li');
+                li.style.cssText = 'display:flex; justify-content:space-between; align-items:center; background:#f0f7ff; border:1px solid #e0eefe; border-radius:10px; padding:8px 14px; font-size:0.85rem;';
+                li.innerHTML = `
+                    <span style="display:flex; align-items:center; gap:8px; overflow:hidden;">
+                        <span style="background:#2563eb; color:#fff; font-size:0.65rem; font-weight:800; padding:2px 7px; border-radius:6px; flex-shrink:0;">${ext}</span>
+                        <span style="color:#1e1b4b; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${file.name}</span>
+                        <span style="color:#9ca3af; font-size:0.75rem; flex-shrink:0;">${sizeKB} KB</span>
+                    </span>
+                    <button type="button" onclick="removeFile(${index})" style="background:none; border:none; color:#ef4444; font-size:1.1rem; cursor:pointer; flex-shrink:0; padding:0 4px;" title="Remove">✕</button>
+                `;
+                fileList.appendChild(li);
+            });
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            renderFileList();
+        }
+
+        // Resume Form Logic
+        function handleResumeForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('rn-name').value;
+            const email = document.getElementById('rn-email').value;
+            const phone = document.getElementById('rn-phone').value;
+            const country = document.getElementById('rn-country').value;
+            const degree = document.getElementById('rn-degree').value;
+            const docCount = selectedFiles.length;
+
+            const waNumber = "916300810337";
+
+            let message = `*FREE RESUME APPLICATION*\n\n`;
+            message += `*Full Name:* ${name}\n`;
+            message += `*Email:* ${email}\n`;
+            message += `*Phone:* ${phone}\n`;
+            message += `*Target Country:* ${country}\n`;
+            message += `*Course / Degree:* ${degree}\n`;
+            message += `*Documents:* ${docCount > 0 ? docCount + " files selected" : "Will share shortly"}\n\n`;
+            message += `Hello Ayush EduVibe, I have submitted my details for the FREE Resume creation. Please guide me on the next steps!`;
+
+            sessionStorage.setItem('wa_submitted', 'true');
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, "_blank");
+        }
+
+        // Check for return from WhatsApp
+        window.addEventListener('focus', () => {
+            if (sessionStorage.getItem('wa_submitted')) {
+                const toast = document.getElementById('success-toast');
+                toast.classList.add('show');
+
+                // Clear the flag
+                sessionStorage.removeItem('wa_submitted');
+
+                // Hide toast after 5 seconds
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 6000);
+            }
+        });
+
+        // Initialize on page load in case focus event doesn't trigger
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if already focused
+            if (document.hasFocus() && sessionStorage.getItem('wa_submitted')) {
+                const toast = document.getElementById('success-toast');
+                toast.classList.add('show');
+                sessionStorage.removeItem('wa_submitted');
+                setTimeout(() => toast.classList.remove('show'), 6000);
+            }
+        });
+    </script>
+</body>
+
+</html>

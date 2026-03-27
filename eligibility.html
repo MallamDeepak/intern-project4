@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Eligibility - AYUSH EDUVIBE</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific Styles for Eligibility Wizard */
+        .eligibility-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px 40px;
+            background: #f8f9fa;
+        }
+
+        .wizard-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 700px;
+            padding: clamp(1.5rem, 6vw, 2.5rem);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .wizard-header {
+            margin-bottom: 2rem;
+        }
+
+        .wizard-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .wizard-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+            max-width: 300px;
+            margin: 0 auto 3rem;
+        }
+
+        .wizard-progress::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #e5e7eb;
+            z-index: 0;
+            transform: translateY(-50%);
+            border-radius: 4px;
+        }
+
+        .progress-bar-fill {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 4px;
+            background: var(--primary);
+            z-index: 0;
+            transform: translateY(-50%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .wizard-step-dot {
+            width: 12px;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+            transition: 0.3s;
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 0 2px #e5e7eb;
+        }
+
+        .wizard-step-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Option Cards */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-card {
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-weight: 500;
+            color: #374151;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-wrapper {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Success State */
+        .success-animation {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* NEW STYLES FOR IMAGE CARDS */
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+
+
+        .option-card {
+            /* Existing styles adjusted for flex column */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* OTP Box Styles */
+        .otp-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 1rem 0;
+        }
+
+        .otp-box {
+            width: 45px;
+            height: 55px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: #ffffff;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            outline: none;
+        }
+
+        .otp-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            transform: scale(1.05);
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: block;
+        }
+
+        .resend-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 5px;
+        }
+
+        .resend-btn:disabled {
+            color: #9ca3af;
+            text-decoration: none;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar (Simplified) -->
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="assets/final_logo_transparent.png" alt="Ayush Eduvibe" class="nav-logo">
+                AYUSH<span>EDUVIBE</span>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="study-abroad.html" class="nav-link">Study Abroad</a>
+                <a href="eligibility.html" class="nav-link active">Check Eligibility</a>
+                <a href="exams.html" class="nav-link">Exams</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="https://wa.me/916300810337?text=Hello,%20I%20want%20to%20book%20my%20Free%20Session."
+                    target="_blank" class="btn-consultation">
+                    👉 Free Consultation
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="eligibility-container" style="padding-top: 140px;">
+
+        <div class="text-center mb-2" style="margin-bottom: 3rem;">
+            <h1 style="font-size: 3rem; color: #0f172a; margin-bottom: 1rem; letter-spacing: -0.5px;">Check Your <span
+                    style="background: linear-gradient(135deg, #2563eb, #06b6d4); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Eligibility</span>
+            </h1>
+            <p style="font-size: 1.15rem; color: #475569; max-width: 500px; margin: 0 auto;">Complete these 4 steps to
+                unlock personalized university matches and funding opportunities.</p>
+        </div>
+
+        <div class="wizard-card">
+
+            <!-- Progress -->
+            <div class="wizard-progress">
+                <div class="progress-bar-fill" id="progressBar"></div>
+                <div class="wizard-step-dot active" id="dot1"></div>
+                <div class="wizard-step-dot" id="dot2"></div>
+                <div class="wizard-step-dot" id="dot3"></div>
+                <div class="wizard-step-dot" id="dot4"></div>
+            </div>
+
+            <form id="eligibilityForm" onsubmit="return false;">
+
+                <!-- STEP 1: Country -->
+                <div class="step-content active" id="step1">
+                    <h3 class="mb-2">Step 1: Where do you want to study?</h3>
+                    <div class="country-grid">
+
+                        <!-- USA -->
+                        <div class="option-card" onclick="selectOption(this, 1)" data-value="USA">
+                            <h4 style="margin:0; font-size:1rem;">USA</h4>
+                        </div>
+
+                        <!-- UK -->
+                        <div class="option-card" onclick="selectOption(this, 1)" data-value="United Kingdom">
+                            <h4 style="margin:0; font-size:1rem;">UK</h4>
+                        </div>
+
+                        <!-- Canada -->
+                        <div class="option-card" onclick="selectOption(this, 1)" data-value="Canada">
+                            <h4 style="margin:0; font-size:1rem;">Canada</h4>
+                        </div>
+
+                        <!-- Australia -->
+                        <div class="option-card" onclick="selectOption(this, 1)" data-value="Australia">
+                            <h4 style="margin:0; font-size:1rem;">Australia</h4>
+                        </div>
+
+                        <!-- Germany -->
+                        <div class="option-card" onclick="selectOption(this, 1)" data-value="Germany">
+                            <h4 style="margin:0; font-size:1rem;">Germany</h4>
+                        </div>
+
+                        <!-- Other Country -->
+                        <div class="option-card" id="other-country-btn" onclick="handleOtherCountryToggle(this)"
+                            data-value="Other">
+                            <h4 style="margin:0; font-size:1rem;">Other Country</h4>
+                        </div>
+                    </div>
+
+                    <!-- Other Country Input Container -->
+                    <div id="other-country-input-container"
+                        style="display: none; margin-top: 15px; animation: slideDown 0.3s ease-out;">
+                        <div class="form-group text-left" style="margin-bottom: 0;">
+                            <label class="form-label" style="display: block; margin-bottom: 8px;">Country Name</label>
+                            <input type="text" class="form-input" id="other-country-name"
+                                placeholder="Enter your country name"
+                                oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, ''); document.getElementById('other-country-error').style.display='none';">
+                            <small id="other-country-error"
+                                style="color: #ef4444; display: none; margin-top: 5px; font-size: 0.8rem;">Please enter
+                                your country name</small>
+                        </div>
+                    </div>
+
+                    <div class="btn-wrapper" id="step1-next-wrapper" style="display: none; margin-top: 20px;">
+                        <div style="flex-grow: 1;"></div>
+                        <button class="btn btn-primary" style="width: 150px;" onclick="validateOtherAndNext()">Next Step
+                            &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Education -->
+                <div class="step-content" id="step2">
+                    <h3 class="mb-2">Step 2: Current Education Level</h3>
+                    <div class="options-grid">
+                        <div class="option-card simple-option" onclick="selectOption(this, 2)"
+                            data-value="Undergraduate">
+                            <span>Undergraduate (12th Grade)</span>
+                        </div>
+                        <div class="option-card simple-option" onclick="selectOption(this, 2)" data-value="Graduate">
+                            <span>Graduate (Bachelor's)</span>
+                        </div>
+                        <div class="option-card simple-option" onclick="selectOption(this, 2)"
+                            data-value="Postgraduate">
+                            <span>Postgraduate (Master's)</span>
+                        </div>
+                        <div class="option-card simple-option" onclick="selectOption(this, 2)" data-value="PhD">
+                            <span>PhD / Doctorate</span>
+                        </div>
+                        <div class="option-card simple-option" onclick="selectOption(this, 2)" data-value="Diploma">
+                            <span>Diploma / Certificate</span>
+                        </div>
+                    </div>
+                    <div class="btn-wrapper">
+                        <button class="btn btn-secondary" onclick="prevStep(1)">&larr; Back</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Course Selection -->
+                <div class="step-content" id="step3">
+                    <h3 class="mb-2" style="margin-bottom: 1.5rem;">Step 3: Which Course Do You Wish To Study?</h3>
+                    <div class="course-grid" id="courseGrid">
+                        <div class="course-card" onclick="selectCourse(this)" data-value="Business Administration">
+                            <span class="course-icon">💼</span>
+                            <span class="course-label">Business Administration</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this)" data-value="Engineering">
+                            <span class="course-icon">⚙️</span>
+                            <span class="course-label">Engineering</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this)" data-value="Law">
+                            <span class="course-icon">⚖️</span>
+                            <span class="course-label">Law</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this)" data-value="Medicine">
+                            <span class="course-icon">🏥</span>
+                            <span class="course-label">Medicine</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this)" data-value="Computer Science">
+                            <span class="course-icon">💻</span>
+                            <span class="course-label">Computer Science</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this)" data-value="Data Science">
+                            <span class="course-icon">📊</span>
+                            <span class="course-label">Data Science</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this)" data-value="Marketing">
+                            <span class="course-icon">📣</span>
+                            <span class="course-label">Marketing</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this)" data-value="Design">
+                            <span class="course-icon">🎨</span>
+                            <span class="course-label">Design</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this)" data-value="Finance">
+                            <span class="course-icon">💰</span>
+                            <span class="course-label">Finance</span>
+                        </div>
+                    </div>
+
+                    <!-- Explore More Courses Toggle -->
+                    <div class="explore-more-section">
+                        <button type="button" class="explore-more-btn" onclick="toggleExploreCourses(this)">
+                            <span>Explore More Courses</span>
+                            <span class="explore-arrow">▾</span>
+                        </button>
+                        <div class="explore-more-content" id="exploreCourseContent">
+                            <!-- Popular Suggestions -->
+                            <p class="explore-section-label">⭐ POPULAR SUGGESTIONS</p>
+                            <div class="suggestion-tags">
+                                <span class="suggestion-tag" onclick="selectSuggestion(this)" data-value="Information Technology">Information Technology</span>
+                                <span class="suggestion-tag" onclick="selectSuggestion(this)" data-value="Cyber Security">Cyber Security</span>
+                                <span class="suggestion-tag" onclick="selectSuggestion(this)" data-value="Artificial Intelligence">Artificial Intelligence</span>
+                                <span class="suggestion-tag" onclick="selectSuggestion(this)" data-value="Public Health">Public Health</span>
+                                <span class="suggestion-tag" onclick="selectSuggestion(this)" data-value="Nursing">Nursing</span>
+                                <span class="suggestion-tag" onclick="selectSuggestion(this)" data-value="MBA">MBA</span>
+                                <span class="suggestion-tag" onclick="selectSuggestion(this)" data-value="Big Data Analytics">Big Data Analytics</span>
+                                <span class="suggestion-tag" onclick="selectSuggestion(this)" data-value="Logistics &amp; Supply Chain">Logistics &amp; Supply Chain</span>
+                            </div>
+
+                            <!-- All Course Categories -->
+                            <div class="explore-divider"></div>
+                            <p class="explore-section-label">📚 ALL COURSE CATEGORIES</p>
+                            <div class="suggestion-tags course-categories-tags">
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Agriculture, Forestry and Fishery">🌾 Agriculture, Forestry &amp; Fishery</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Architecture and Building">🏛️ Architecture &amp; Building</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Arts">🎭 Arts</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Commerce, Business and Administration">💼 Commerce, Business &amp; Administration</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Computer Science and Information Technology">💻 Computer Science &amp; IT</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Education">📖 Education</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Engineering and Engineering Trades">⚙️ Engineering &amp; Trades</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Environmental Science / Protection">🌿 Environmental Science</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Health">❤️ Health</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Humanities">🏺 Humanities</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Journalism and Information">📰 Journalism &amp; Information</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Law">⚖️ Law</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Life Sciences">🔬 Life Sciences</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Manufacturing and Processing">🏭 Manufacturing &amp; Processing</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Mathematics and Statistics">📐 Mathematics &amp; Statistics</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Personal Services">🤝 Personal Services</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Physical Sciences">⚛️ Physical Sciences</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Security Services">🛡️ Security Services</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Social and Behavioural Science">🧠 Social &amp; Behavioural Science</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Social Services">🫶 Social Services</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Transport Services">🚚 Transport Services</span>
+                                <span class="suggestion-tag category-chip" onclick="selectSuggestion(this)" data-value="Veterinary">🐾 Veterinary</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-wrapper" style="margin-top: 1.5rem;">
+                        <button class="btn btn-secondary" onclick="prevStep(2)">&larr; Back</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Details -->
+                <div class="step-content" id="step4">
+                    <h3 class="mb-2">Step 4: Tell us about you</h3>
+
+                    <div class="form-group text-left">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="eli-name" placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group text-left">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="eli-email" placeholder="name@example.com">
+                    </div>
+
+                    <div class="form-group text-left">
+                        <label class="form-label">Phone Number</label>
+                        <div style="display:flex; gap:10px;">
+                            <select class="form-input" id="eli-country-code" style="width:120px; padding-right:5px;">
+                                <option value="+91">+91 (IN)</option>
+                                <option value="+1">+1 (US)</option>
+                                <option value="+44">+44 (UK)</option>
+                                <option value="+61">+61 (AU)</option>
+                                <option value="+49">+49 (DE)</option>
+                            </select>
+                            <input type="tel" class="form-input" id="eli-phone" placeholder="9876543210" maxlength="10"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-full" id="eli-sendOtpBtn"
+                            onclick="sendEliOTP()" style="margin-top: 10px; font-size: 0.9rem;">
+                            📨 Send Verification Code
+                        </button>
+                    </div>
+
+                    <!-- OTP Section (Hidden by Default) -->
+                    <div id="eli-otpSection" style="display: none; margin-top: 20px;">
+                        <label class="form-label">Enter 6-Digit Code</label>
+                        <div class="otp-boxes">
+                            <input type="text" class="otp-box" id="eli-otp1" maxlength="1" inputmode="numeric">
+                            <input type="text" class="otp-box" id="eli-otp2" maxlength="1" inputmode="numeric">
+                            <input type="text" class="otp-box" id="eli-otp3" maxlength="1" inputmode="numeric">
+                            <input type="text" class="otp-box" id="eli-otp4" maxlength="1" inputmode="numeric">
+                            <input type="text" class="otp-box" id="eli-otp5" maxlength="1" inputmode="numeric">
+                            <input type="text" class="otp-box" id="eli-otp6" maxlength="1" inputmode="numeric">
+                        </div>
+                        <button type="button" class="btn btn-primary btn-full" onclick="verifyEliOTP()">
+                            Verify &amp; Proceed
+                        </button>
+                        <div style="text-align: center; margin-top: 10px;">
+                            <button type="button" id="eli-resendBtn" class="resend-btn" onclick="resendEliOTP()">Resend
+                                Code</button>
+                            <span id="eli-timer" class="help-text"></span>
+                        </div>
+                    </div>
+
+                    <div class="btn-wrapper" id="eli-submitWrapper" style="display: none;">
+                        <button class="btn btn-secondary" onclick="prevStep(3)">&larr; Back</button>
+                        <button class="btn btn-primary" style="width:150px;"
+                            onclick="submitEligibility()">Submit</button>
+                    </div>
+
+                    <div class="btn-wrapper" id="eli-initialWrapper">
+                        <button class="btn btn-secondary" onclick="prevStep(3)">&larr; Back</button>
+                        <button class="btn btn-primary" style="width:150px; opacity: 0.5; cursor: not-allowed;"
+                            disabled>Submit</button>
+                    </div>
+                </div>
+
+                <!-- SUCCESS -->
+                <div class="step-content" id="stepSuccess">
+                    <div class="success-animation">🎉</div>
+                    <h2 style="color:var(--primary);">Eligibility Checked!</h2>
+                    <p>Great news! Based on your profile, you are eligible for <strong>15+ Universities</strong> in
+                        <span id="res-country">your chosen country</span>.
+                    </p>
+                    <p class="text-muted-light">Our expert has been notified and will contact you at
+                        <strong id="res-phone">your phone number</strong> or
+                        <strong id="res-email">your email</strong> shortly.
+                    </p>
+                    <p style="color: var(--text-main); font-weight: 500; margin-top: 15px; font-size: 1.1rem;">We will
+                        connect with you within 24 hours.</p>
+
+                    <button class="btn btn-primary btn-lg mt-2" onclick="window.location.href='index.html'">Back to
+                        Home</button>
+                </div>
+
+                <!-- STEP 3 COURSE CARD STYLES -->
+                <style>
+                    /* ===== COURSE GRID ===== */
+                    .course-grid {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: clamp(8px, 2vw, 14px);
+                        margin-bottom: 1.25rem;
+                    }
+
+                    @media (max-width: 600px) {
+                        .course-grid {
+                            grid-template-columns: repeat(2, 1fr);
+                        }
+                    }
+
+                    @media (max-width: 360px) {
+                        .course-grid {
+                            grid-template-columns: 1fr;
+                        }
+                    }
+
+                    .course-card {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                        padding: clamp(12px, 3vw, 18px) clamp(8px, 2vw, 14px);
+                        border: 2px solid #e5e7eb;
+                        border-radius: 14px;
+                        cursor: pointer;
+                        background: #ffffff;
+                        transition: border-color 0.2s, box-shadow 0.2s, transform 0.18s, background 0.2s;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                        min-height: clamp(80px, 14vw, 110px);
+                        text-align: center;
+                    }
+
+                    .course-card:hover {
+                        border-color: var(--primary);
+                        background: #eff6ff;
+                        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12);
+                        transform: translateY(-3px);
+                    }
+
+                    .course-card.selected {
+                        border-color: var(--primary);
+                        background: var(--primary);
+                        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+                        color: #ffffff;
+                        transform: translateY(-2px);
+                    }
+
+                    .course-card.selected .course-label {
+                        color: #ffffff;
+                    }
+
+                    .course-icon {
+                        font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+                        line-height: 1;
+                        display: block;
+                    }
+
+                    .course-label {
+                        font-size: clamp(0.72rem, 1.8vw, 0.85rem);
+                        font-weight: 600;
+                        color: #374151;
+                        line-height: 1.3;
+                        transition: color 0.2s;
+                    }
+
+                    /* ===== EXPLORE MORE SECTION ===== */
+                    .explore-more-section {
+                        border: 1.5px solid #E2E6F0;
+                        border-radius: 14px;
+                        overflow: hidden;
+                        margin-top: 0.75rem;
+                        background: #ffffff;
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+                    }
+
+                    .explore-more-btn {
+                        width: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 14px 18px;
+                        background: #F5F7FB;
+                        border: none;
+                        cursor: pointer;
+                        font-size: 0.92rem;
+                        font-weight: 700;
+                        color: #374151;
+                        gap: 8px;
+                        letter-spacing: 0.01em;
+                        transition: background 0.2s, color 0.2s;
+                        min-height: 48px;
+                    }
+
+                    .explore-more-btn:hover {
+                        background: #eef2ff;
+                        color: #2E6BFF;
+                    }
+
+                    /* Animated expand arrow */
+                    .explore-arrow {
+                        font-size: 1rem;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 26px;
+                        height: 26px;
+                        background: #E2E6F0;
+                        border-radius: 50%;
+                        flex-shrink: 0;
+                        transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), background 0.2s;
+                    }
+
+                    .explore-arrow.open {
+                        transform: rotate(180deg);
+                        background: #2E6BFF;
+                        color: #ffffff;
+                    }
+
+                    /* Smooth max-height expand animation */
+                    .explore-more-content {
+                        max-height: 0;
+                        overflow: hidden;
+                        padding: 0 18px;
+                        background: #ffffff;
+                        transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1),
+                                    padding 0.3s ease;
+                    }
+
+                    .explore-more-content.expanded {
+                        max-height: 900px;
+                        padding: 18px 18px 20px;
+                    }
+
+                    /* Section labels inside explore */
+                    .explore-section-label {
+                        font-size: 0.75rem;
+                        font-weight: 700;
+                        color: #6b7280;
+                        letter-spacing: 0.08em;
+                        text-transform: uppercase;
+                        margin: 0 0 10px;
+                    }
+
+                    /* Thin divider between sections */
+                    .explore-divider {
+                        height: 1px;
+                        background: #E2E6F0;
+                        margin: 16px 0;
+                    }
+
+                    /* ===== SUGGESTION / CATEGORY CHIPS ===== */
+                    .suggestion-tags {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 10px;
+                    }
+
+                    .suggestion-tag {
+                        display: inline-flex;
+                        align-items: center;
+                        min-height: 36px;
+                        padding: 7px 16px;
+                        background: #F5F7FB;
+                        border: 1.5px solid #E2E6F0;
+                        border-radius: 30px;
+                        font-size: 0.82rem;
+                        font-weight: 500;
+                        color: #374151;
+                        cursor: pointer;
+                        transition: background 0.22s, border-color 0.22s, color 0.22s,
+                                    box-shadow 0.22s, transform 0.15s;
+                        white-space: nowrap;
+                        line-height: 1.3;
+                    }
+
+                    .suggestion-tag:hover {
+                        background: #eef2ff;
+                        border-color: #2E6BFF;
+                        color: #2E6BFF;
+                        transform: translateY(-1px);
+                        box-shadow: 0 4px 12px rgba(46,107,255,0.12);
+                    }
+
+                    .suggestion-tag.selected {
+                        background: #2E6BFF;
+                        border-color: #2E6BFF;
+                        color: #ffffff;
+                        box-shadow: 0 4px 14px rgba(46,107,255,0.30);
+                        font-weight: 600;
+                    }
+
+                    /* Category chips — slightly larger tap area on mobile */
+                    .category-chip {
+                        min-height: 40px;
+                        font-size: 0.83rem;
+                    }
+
+                    /* Responsive chip sizing */
+                    @media (max-width: 480px) {
+                        .suggestion-tags {
+                            gap: 8px;
+                        }
+                        .suggestion-tag {
+                            min-height: 40px;
+                            padding: 8px 14px;
+                            font-size: 0.8rem;
+                        }
+                        .course-categories-tags {
+                            gap: 8px;
+                        }
+                    }
+
+                    @media (max-width: 360px) {
+                        .suggestion-tag {
+                            width: 100%;
+                            justify-content: center;
+                        }
+                    }
+                </style>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Logic -->
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        let currentStep = 1;
+        let formData = {
+            country: '',
+            education: '',
+            course: '',
+            name: '',
+            email: '',
+            phone: ''
+        };
+
+        let generatedOTP = null;
+        let isVerified = false;
+        let otpTimer = null;
+
+        // OTP Box Auto-Navigation
+        function setupOTPInputs() {
+            const inputs = [
+                document.getElementById('eli-otp1'),
+                document.getElementById('eli-otp2'),
+                document.getElementById('eli-otp3'),
+                document.getElementById('eli-otp4'),
+                document.getElementById('eli-otp5'),
+                document.getElementById('eli-otp6')
+            ];
+
+            inputs.forEach((input, index) => {
+                input.addEventListener('input', (e) => {
+                    if (e.target.value && index < 5) {
+                        inputs[index + 1].focus();
+                    }
+                });
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                        inputs[index - 1].focus();
+                    }
+                });
+            });
+        }
+
+        async function sendEliOTP() {
+            const phone = document.getElementById('eli-phone').value.trim();
+            if (!phone || phone.length < 10) {
+                return alert('Please enter a valid 10-digit mobile number');
+            }
+
+            const sendBtn = document.getElementById('eli-sendOtpBtn');
+            sendBtn.disabled = true;
+            sendBtn.innerText = 'Sending...';
+
+            try {
+                const fd = new FormData();
+                fd.append('phone', phone);
+                fd.append('form_type', 'eligibility');
+
+                const res = await fetch(API_CONFIG.getEndpoint('SEND_OTP'), {
+                    method: 'POST', body: fd
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    document.getElementById('eli-otpSection').style.display = 'block';
+                    sendBtn.style.display = 'none';
+                    setupOTPInputs();
+                    document.getElementById('eli-otp1').focus();
+                    startResendTimer();
+                } else {
+                    alert(data.message || 'Failed to send OTP. Please try again.');
+                    sendBtn.disabled = false;
+                    sendBtn.innerText = '📨 Send Verification Code';
+                }
+            } catch (err) {
+                alert('Network error. Please check your connection.');
+                sendBtn.disabled = false;
+                sendBtn.innerText = '📨 Send Verification Code';
+            }
+        }
+
+        async function verifyEliOTP() {
+            const otpValue =
+                document.getElementById('eli-otp1').value +
+                document.getElementById('eli-otp2').value +
+                document.getElementById('eli-otp3').value +
+                document.getElementById('eli-otp4').value +
+                document.getElementById('eli-otp5').value +
+                document.getElementById('eli-otp6').value;
+
+            if (otpValue.length !== 6) {
+                return alert('Please enter the full 6-digit code');
+            }
+
+            try {
+                const fd = new FormData();
+                fd.append('action', 'verify_otp');
+                fd.append('otp', otpValue);
+
+                const res = await fetch(API_CONFIG.getEndpoint('VERIFY_ELIGIBILITY'), {
+                    method: 'POST', body: fd
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    isVerified = true;
+                    document.getElementById('eli-otpSection').style.display = 'none';
+                    document.getElementById('eli-initialWrapper').style.display = 'none';
+                    document.getElementById('eli-submitWrapper').style.display = 'flex';
+
+                    const msg = document.createElement('p');
+                    msg.style.cssText = 'color:var(--accent);font-weight:600;margin-top:10px;';
+                    msg.innerText = '✓ Mobile Verified';
+                    document.getElementById('step4').insertBefore(msg, document.getElementById('eli-submitWrapper'));
+                } else {
+                    alert(data.message || 'Invalid OTP. Please try again.');
+                }
+            } catch (err) {
+                alert('Network error. Please check your connection.');
+            }
+        }
+
+        function resendEliOTP() {
+            sendEliOTP();
+        }
+
+        function startResendTimer() {
+            let timeLeft = 60;
+            const timerEl = document.getElementById('eli-timer');
+            const resendBtn = document.getElementById('eli-resendBtn');
+
+            resendBtn.disabled = true;
+
+            if (otpTimer) clearInterval(otpTimer);
+
+            otpTimer = setInterval(() => {
+                timeLeft--;
+                timerEl.innerText = `Resend in ${timeLeft}s`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(otpTimer);
+                    timerEl.innerText = '';
+                    resendBtn.disabled = false;
+                }
+            }, 1000);
+        }
+
+        function selectOption(element, step) {
+            // Hide other country input if we're in Step 1 and choosing a standard country
+            if (step === 1) {
+                document.getElementById('other-country-input-container').style.display = 'none';
+                document.getElementById('step1-next-wrapper').style.display = 'none';
+            }
+
+            // Remove selected from siblings
+            const parent = element.parentElement;
+            const siblings = parent.querySelectorAll('.option-card');
+            siblings.forEach(el => el.classList.remove('selected'));
+
+            // Add selected to clicked
+            element.classList.add('selected');
+
+            // Save data found in data-value or fallback to text
+            let value = element.getAttribute('data-value');
+            if (!value) {
+                value = element.innerText.split('\n')[0]; // simple text grab
+            }
+            if (step === 1) formData.country = value;
+            if (step === 2) formData.education = value;
+
+            // Auto advance after short delay
+            setTimeout(() => {
+                nextStep(step + 1);
+            }, 300);
+        }
+
+        function selectCourse(element) {
+            // Deselect all course cards
+            document.querySelectorAll('.course-card').forEach(el => el.classList.remove('selected'));
+            // Deselect all suggestion tags
+            document.querySelectorAll('.suggestion-tag').forEach(el => el.classList.remove('selected'));
+
+            element.classList.add('selected');
+            formData.course = element.getAttribute('data-value');
+
+            setTimeout(() => {
+                nextStep(4);
+            }, 300);
+        }
+
+        function selectSuggestion(element) {
+            // Deselect all course cards and suggestion tags
+            document.querySelectorAll('.course-card').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('.suggestion-tag').forEach(el => el.classList.remove('selected'));
+
+            element.classList.add('selected');
+            formData.course = element.getAttribute('data-value');
+
+            setTimeout(() => {
+                nextStep(4);
+            }, 300);
+        }
+
+        function toggleExploreCourses(btn) {
+            const content = document.getElementById('exploreCourseContent');
+            const arrow = btn.querySelector('.explore-arrow');
+            const isOpen = content.classList.contains('expanded');
+            content.classList.toggle('expanded', !isOpen);
+            arrow.classList.toggle('open', !isOpen);
+        }
+
+        function handleOtherCountryToggle(element) {
+            // Remove selected from siblings
+            const parent = element.parentElement;
+            const siblings = parent.querySelectorAll('.option-card');
+            siblings.forEach(el => el.classList.remove('selected'));
+
+            // Add selected to clicked
+            element.classList.add('selected');
+
+            // Show input and next button
+            const inputContainer = document.getElementById('other-country-input-container');
+            const nextWrapper = document.getElementById('step1-next-wrapper');
+
+            inputContainer.style.display = 'block';
+            nextWrapper.style.display = 'flex';
+
+            // Focus input
+            document.getElementById('other-country-name').focus();
+        }
+
+        function validateOtherAndNext() {
+            const otherName = document.getElementById('other-country-name').value.trim();
+            const errorMsg = document.getElementById('other-country-error');
+
+            if (!otherName) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            formData.country = otherName;
+            nextStep(2);
+        }
+
+        function nextStep(step) {
+            // Update UI
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            const el = document.getElementById('step' + step);
+            if (el) el.classList.add('active'); else return;
+
+            // Update Progress
+            updateProgress(step);
+            currentStep = step;
+        }
+
+        function prevStep(step) {
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            updateProgress(step);
+            currentStep = step;
+        }
+
+        function updateProgress(step) {
+            // Update dots
+            document.querySelectorAll('.wizard-step-dot').forEach((dot, idx) => {
+                if (idx + 1 <= step) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+
+            // Update bar — 4 steps: 0%, 33%, 66%, 100%
+            const bar = document.getElementById('progressBar');
+            if (step === 1) bar.style.width = '0%';
+            if (step === 2) bar.style.width = '33%';
+            if (step === 3) bar.style.width = '66%';
+            if (step === 4) bar.style.width = '100%';
+        }
+
+        async function submitEligibility() {
+            const name = document.getElementById('eli-name').value.trim();
+            const email = document.getElementById('eli-email').value.trim();
+            const phone = document.getElementById('eli-phone').value.trim();
+            const code = document.getElementById('eli-country-code').value;
+
+            if (!name || !email) {
+                return alert('Please enter your name and email.');
+            }
+            if (!isVerified) {
+                return alert('Please verify your mobile number first.');
+            }
+
+            const submitBtn = document.querySelector('#eli-submitWrapper .btn-primary');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Submitting...';
+
+            try {
+                const fd = new FormData();
+                fd.append('action', 'submit');
+                fd.append('name', name);
+                fd.append('email', email);
+                fd.append('phone', phone);
+                fd.append('country_code', code);
+                fd.append('country', formData.country || '');
+                fd.append('education', formData.education || '');
+                fd.append('course', formData.course || '');
+
+                const res = await fetch(API_CONFIG.getEndpoint('VERIFY_ELIGIBILITY'), {
+                    method: 'POST', body: fd
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    formData.phone = code + ' ' + phone;
+                    document.getElementById('res-country').innerText = formData.country || 'your chosen country';
+                    document.getElementById('res-phone').innerText = formData.phone;
+                    document.getElementById('res-email').innerText = email;
+
+                    document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+                    document.getElementById('stepSuccess').classList.add('active');
+                    document.querySelector('.wizard-progress').style.opacity = '0';
+                    document.querySelector('.wizard-card').style.textAlign = 'center';
+                } else {
+                    alert(data.message || 'Submission failed. Please try again.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'Submit';
+                }
+            } catch (err) {
+                alert('Network error. Please check your connection.');
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Submit';
+            }
+        }
+    </script>
+
+    <a href="https://wa.me/916300810337" target="_blank" class="floating-whatsapp"
+        aria-label="Contact us on WhatsApp">
+        <span class="wa-prompt"><span class="wa-online-dot"></span> Talk with Expert</span>
+        <svg viewBox="0 0 24 24" class="whatsapp-logo-float" fill="#FFF">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.393 0 12.03c0 2.123.554 4.197 1.607 6.002L0 24l6.117-1.605a11.803 11.803 0 005.925 1.586h.005c6.635 0 12.032-5.394 12.036-12.032A11.84 11.84 0 0020.464 3.488z" />
+        </svg>
+    </a>
+</body>
+
+</html>

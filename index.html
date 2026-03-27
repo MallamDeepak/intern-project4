@@ -1,0 +1,3222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYUSH EDUVIBE - The Future of Learning</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Specific Home Page Animations */
+        .feature-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* ===== ELIGIBILITY MODAL STYLES ===== */
+        #eligibility-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(10px, 3vw, 20px);
+            backdrop-filter: blur(8px);
+            animation: modalFadeIn 0.25s ease;
+        }
+
+        #eligibility-modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .eli-modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: clamp(300px, 95vw, 700px);
+            max-height: 95vh;
+            overflow-y: auto;
+            border-radius: clamp(12px, 4vw, 24px);
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.3);
+            padding: clamp(1.25rem, 6vw, 2.5rem);
+            position: relative;
+            animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin: auto;
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .eli-modal-close {
+            position: absolute;
+            top: clamp(10px, 3vw, 18px);
+            right: clamp(12px, 3.5vw, 20px);
+            background: #f1f5f9;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .eli-modal-close:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+            transform: rotate(90deg);
+        }
+
+        .eli-modal-title {
+            text-align: center;
+            margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+        }
+
+        .eli-modal-title h2 {
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .eli-modal-title p {
+            color: #64748b;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        /* Progress dots */
+        .eli-wizard-progress {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: clamp(200px, 70vw, 300px);
+            margin: 0 auto clamp(1.5rem, 5vw, 2.5rem);
+            position: relative;
+        }
+
+        .eli-wizard-progress::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #e5e7eb;
+            transform: translateY(-50%);
+            border-radius: 4px;
+            z-index: 0;
+        }
+
+        .eli-progress-fill {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 4px;
+            background: var(--primary);
+            transform: translateY(-50%);
+            border-radius: 4px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+            width: 0%;
+        }
+
+        .eli-step-dot {
+            width: clamp(12px, 3vw, 16px);
+            height: clamp(12px, 3vw, 16px);
+            background: #e5e7eb;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px #e5e7eb;
+            position: relative;
+            z-index: 1;
+            transition: 0.3s;
+        }
+
+        .eli-step-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        /* Step content */
+        .eli-step-content {
+            display: none;
+            animation: eliFadeIn 0.35s ease;
+        }
+
+        .eli-step-content.active {
+            display: block;
+        }
+
+        @keyframes eliFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Country grid — 3 columns on desktop, 2 on tablet, 1 on mobile */
+        .eli-country-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(8px, 2vw, 16px);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .eli-country-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 400px) {
+            .eli-country-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+        /* Flag card — vertical layout: image on top, name below */
+        .eli-flag-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            padding: 0;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            cursor: pointer;
+            background: #ffffff;
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.18s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            position: relative;
+            min-height: 110px;
+        }
+
+        .eli-flag-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .eli-flag-card.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+        }
+
+        .eli-flag-card.selected .eli-flag-label {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Tick badge on selected */
+        .eli-flag-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--primary);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 18px;
+            text-align: center;
+        }
+
+        /* Flag image wrapper — fixed-ratio banner */
+        .eli-flag-img-wrap {
+            width: 100%;
+            height: clamp(50px, 8vw, 70px);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .eli-flag-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+
+        .eli-flag-card:hover .eli-flag-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        /* Country label */
+        .eli-flag-label {
+            width: 100%;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #1f2937;
+            background: #f9fafb;
+            padding: 7px 6px 8px;
+            letter-spacing: 0.02em;
+            border-top: 1px solid #f0f0f0;
+            transition: background 0.2s, color 0.2s;
+            line-height: 1.2;
+        }
+
+        /* Generic (Step 2) option cards — keep row style */
+        .eli-option-card {
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-weight: 500;
+            color: #374151;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .eli-option-card:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .eli-option-card.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Options list (step 2) */
+        .eli-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Btn wrapper */
+        .eli-btn-wrapper {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* OTP boxes */
+        .eli-otp-boxes {
+            display: flex;
+            justify-content: center;
+            gap: clamp(6px, 2vw, 12px);
+            margin: 1.5rem 0;
+        }
+
+        .eli-otp-box {
+            width: clamp(38px, 10vw, 48px);
+            height: clamp(48px, 12vw, 58px);
+            text-align: center;
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            font-weight: 700;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .eli-otp-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            transform: scale(1.05);
+            background: #fdfdfd;
+        }
+
+        /* Success Step Responsive */
+        @media (max-width: 480px) {
+            .eli-modal-title h2 {
+                font-size: 1.35rem;
+            }
+
+            .eli-modal-title p {
+                font-size: 0.85rem;
+            }
+
+            .eli-btn-wrapper {
+                flex-direction: column-reverse;
+                gap: 12px;
+            }
+
+            .eli-btn-wrapper .btn {
+                width: 100% !important;
+            }
+
+            #eliStep1NextWrapper {
+                width: 100%;
+            }
+
+            #eliStep1NextWrapper button {
+                width: 100%;
+            }
+        }
+
+        .eli-resend-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .eli-resend-btn:disabled {
+            color: #9ca3af;
+            text-decoration: none;
+            cursor: not-allowed;
+        }
+
+        .eli-help-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-left: 6px;
+        }
+
+        /* Success */
+        .eli-success-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.75rem;
+            animation: eliPopIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes eliPopIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive tweaks for modal */
+        @media (max-width: 600px) {
+            .eli-modal-card {
+                padding: 1.2rem 1rem;
+            }
+
+            .eli-otp-box {
+                width: 38px;
+                height: 48px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ===== CTA CHECK ELIGIBILITY BUTTON ===== */
+        .eli-cta-btn {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 60%, #FFA500 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(255, 107, 0, 0.38);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+            line-height: 1.3;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Shimmer sweep on hover */
+        .eli-cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
+            transition: left 0.45s ease;
+            pointer-events: none;
+        }
+
+        .eli-cta-btn:hover::before {
+            left: 160%;
+        }
+
+        .eli-cta-btn:hover {
+            transform: translateY(-3px) scale(1.025);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.48);
+            background: linear-gradient(135deg, #FF7A00 0%, #FF8C00 60%, #FFB347 100%);
+        }
+
+        .eli-cta-btn:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 3px 10px rgba(255, 107, 0, 0.28);
+        }
+
+        /* Bold main line */
+        .eli-cta-main {
+            font-size: clamp(0.98rem, 2.2vw, 1.13rem);
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+
+        /* Lighter subtext line */
+        .eli-cta-sub {
+            font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+            font-weight: 400;
+            opacity: 0.88;
+            letter-spacing: 0.015em;
+            white-space: nowrap;
+        }
+
+        /* Mobile & Tabs: allow text to wrap and fix width */
+        @media (max-width: 768px) {
+            .eli-cta-btn {
+                padding: 12px 24px;
+                border-radius: 14px;
+                width: 100%;
+            }
+
+            .eli-cta-main {
+                white-space: normal;
+                font-size: 1.05rem;
+                text-align: center;
+            }
+
+            .eli-cta-sub {
+                white-space: normal;
+                font-size: 0.8rem;
+                text-align: center;
+            }
+        }
+
+        /* ===== CTA BUTTONS SECTION ===== */
+        .cta-buttons-section {
+            background: #f0f4ff;
+            padding: clamp(1.25rem, 3vw, 2rem) 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cta-buttons-row {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: clamp(0.75rem, 2.5vw, 1.5rem);
+            flex-wrap: wrap;
+        }
+
+        /* ===== EXPLORE COLLEGES SECONDARY BUTTON ===== */
+        .explore-colleges-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: #ffffff;
+            color: #1e3a5f;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+            white-space: nowrap;
+            line-height: 1.3;
+        }
+
+        .explore-colleges-btn:hover {
+            background: #1e3a5f;
+            color: #ffffff;
+            border-color: #1e3a5f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 95, 0.2);
+            text-decoration: none;
+        }
+
+        .explore-colleges-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .explore-btn-icon {
+            font-size: 1.15em;
+        }
+
+        .explore-btn-text {
+            font-size: inherit;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 480px) {
+            .cta-buttons-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.65rem;
+                padding: 0 0.5rem;
+            }
+
+            .eli-cta-btn,
+            .explore-colleges-btn {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+
+        /* ===== REFINED PREMIUM HERO HEADER ===== */
+        .hero-header-section {
+            padding: clamp(3.5rem, 10vw, 6rem) clamp(1rem, 5vw, 2.5rem) clamp(2rem, 6vw, 3.5rem);
+            background: radial-gradient(circle at 70% 30%, rgba(15, 185, 200, 0.05), transparent 40%),
+                radial-gradient(circle at 10% 70%, rgba(37, 99, 235, 0.05), transparent 40%),
+                #ffffff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-main-title {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-size: clamp(2rem, 6vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.05;
+            color: #111827;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.05em;
+        }
+
+        .hero-main-title span {
+            color: var(--primary);
+            display: block;
+            margin-top: 0.15em;
+            background: linear-gradient(120deg, var(--primary), #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtext {
+            font-size: clamp(1rem, 2.2vw, 1.35rem);
+            color: #64748b;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        .container-fluid {
+            width: 100%;
+            padding: 0 5%;
+        }
+
+        .hero-promo-wrapper {
+            margin-bottom: 3rem;
+        }
+
+        .hero-promo-pill-new {
+            background: linear-gradient(135deg, #1E88E5 0%, #42A5F5 100%);
+            padding: 16px 40px;
+            min-height: 60px;
+            border-radius: 100px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 10px 25px rgba(30, 136, 229, 0.3), 0 0 15px rgba(66, 165, 245, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: floatPill 3s ease-in-out infinite;
+        }
+
+        @keyframes floatPill {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+
+        /* Subtle shimmer effect on hover */
+        .hero-promo-pill-new::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .hero-promo-pill-new:hover::after {
+            left: 100%;
+        }
+
+        .hero-promo-pill-new:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(30, 136, 229, 0.4), 0 0 25px rgba(66, 165, 245, 0.3);
+            background: linear-gradient(135deg, #1976D2 0%, #1E88E5 100%);
+        }
+
+        /* Ensure text content is above overlay */
+        .hero-promo-pill-new span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-text-new {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: clamp(1rem, 1.8vw, 1.2rem);
+            letter-spacing: 0.2px;
+            font-family: 'Poppins', 'Inter', sans-serif;
+        }
+
+        /* ===== HERO BANNER — FULL WIDTH EDGE-TO-EDGE ===== */
+        .hero-banner {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            overflow: hidden;
+            display: block;
+            margin-top: 0;
+            margin-bottom: 0;
+            padding: 0;
+            background: #ffffff;
+        }
+
+        .hero-banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 0;
+            box-shadow: none;
+            transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+            image-rendering: -webkit-optimize-contrast;
+            animation: slowZoom 20s linear infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.02);
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .hero-banner-img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        .hero-banner:hover .hero-banner-img {
+            transform: scale(1.02);
+        }
+
+        /* ===== CTA BUTTONS SECTION — GLASS EFFECT ===== */
+        .cta-buttons-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 50px 0;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .cta-buttons-row {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* PREMIUM ELIGIBILITY BUTTON */
+        .eli-cta-btn {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(16px, 3vw, 22px) clamp(30px, 5vw, 45px);
+            background: linear-gradient(135deg, #FF6B00 0%, #FF4500 100%);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.35);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Poppins', 'Inter', sans-serif;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            animation: pulse-orange-premium 4s infinite alternate;
+        }
+
+        .eli-cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .eli-cta-btn:hover {
+            transform: translateY(-6px) scale(1.03);
+            background: linear-gradient(135deg, #FF4500, #FF6B00);
+            box-shadow: 0 20px 45px rgba(255, 107, 0, 0.5);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .eli-cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .eli-cta-main {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .eli-cta-sub {
+            font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+            font-weight: 500;
+            margin-top: 6px;
+            opacity: 0.95;
+            letter-spacing: 0.2px;
+        }
+
+        /* PREMIUM EXPLORE COLLEGES BUTTON - GLASS EFFECT */
+        .explore-colleges-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(16px, 3vw, 22px) clamp(30px, 5vw, 45px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #2563EB;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 20px;
+            color: #2563EB;
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-size: clamp(1rem, 1.8vw, 1.2rem);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+        }
+
+        .explore-colleges-btn:hover {
+            background: #2563EB;
+            color: #ffffff;
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.25);
+        }
+
+
+        /* Removed redundant internal media queries to use global styles.css */
+
+
+        /* ===== MODERN IELTS PROMO MODAL ===== */
+        .ielts-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background-color: #000;
+            overflow: hidden;
+            animation: ieltsFadeIn 0.4s ease;
+        }
+
+        .ielts-modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes ieltsFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .ielts-modal-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/SHOCK.png');
+            background-size: cover;
+            background-position: right center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .ielts-modal-overlay-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.65) 45%, rgba(0, 0, 0, 0.1) 85%);
+            pointer-events: none;
+        }
+
+        .ielts-modal-body {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            color: #fff;
+            animation: ieltsSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        @keyframes ieltsSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .ielts-modal-heading {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-size: clamp(22px, 5vw, 42px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .ielts-modal-subtext {
+            font-size: clamp(16px, 2vw, 20px);
+            color: #E5E7EB;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .ielts-modal-btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .ielts-btn-wa {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #fff;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            letter-spacing: 0.2px;
+        }
+
+        .ielts-btn-wa:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.4);
+            filter: brightness(1.1);
+            color: #fff;
+        }
+
+        .ielts-btn-reg {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #fff;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            letter-spacing: 0.2px;
+        }
+
+        .ielts-btn-reg:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.4);
+            filter: brightness(1.1);
+            color: #fff;
+        }
+
+        .ielts-modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .ielts-modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        /* Mobile specific ielts modal tweaks */
+        @media (max-width: 768px) {
+            .ielts-modal-content {
+                padding: 0 20px;
+                background-position: center;
+            }
+
+            .ielts-modal-overlay-gradient {
+                background: rgba(0, 0, 0, 0.65);
+            }
+
+            .ielts-modal-body {
+                text-align: center;
+                width: 100%;
+            }
+
+            .ielts-modal-btn-group {
+                flex-direction: column;
+            }
+
+            .ielts-btn-wa,
+            .ielts-btn-reg {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 20px;
+            }
+
+            .ielts-modal-close {
+                top: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Make promo pill clickable */
+        /* Redundant style block removed as it's defined above or handled inline */
+
+        /* Responsive adjustments for pill button background */
+        @media (max-width: 768px) {
+            .hero-promo-pill-new {
+                background: linear-gradient(180deg,
+                        rgba(0, 0, 0, 0.65),
+                        rgba(0, 0, 0, 0.5)), url('assets/SHOCK.png');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-promo-pill-new {
+                padding: 14px 20px;
+                border-radius: 16px;
+                /* Less rounded for better mobile text fit */
+            }
+
+            .promo-text-new {
+                font-size: 0.95rem;
+                line-height: 1.3;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
+                <img src="assets/final_logo_transparent.png" alt="Ayush Eduvibe" class="nav-logo">
+                AYUSH<span>EDUVIBE</span>
+            </a>
+            <button class="mobile-menu-btn">☰</button>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="study-abroad.html" class="nav-link">Study Abroad</a>
+                <a href="exams.html" class="nav-link">Exams</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="https://wa.me/916300810337?text=Hello,%20I%20want%20to%20book%20my%20Free%20Session."
+                    target="_blank" class="btn-consultation">
+                    👉 FREE CONSULTATION
+                </a>
+
+
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Refined Hero Header -->
+    <section class="hero-header-section"
+        style="padding: clamp(6rem, 15vh, 8rem) 0 clamp(3rem, 10vh, 5rem); background: radial-gradient(circle at top right, #e0e7ff 0%, #ffffff 50%); position: relative; overflow: hidden; margin-top: 70px;">
+        <!-- Animated Background Blur -->
+        <div
+            style="position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: #3b82f6; filter: blur(150px); opacity: 0.15; border-radius: 50%;">
+        </div>
+        <div
+            style="position: absolute; bottom: 0; left: -100px; width: 250px; height: 250px; background: #06b6d4; filter: blur(120px); opacity: 0.15; border-radius: 50%;">
+        </div>
+
+        <div class="container-fluid" style="position: relative; z-index: 10;">
+            <h1 class="hero-main-title"
+                style="font-size: clamp(3.2rem, 9vw, 5.5rem); letter-spacing: -2.5px; font-weight: 900; color: #0f172a; line-height: 1.05; margin-bottom: 2rem;">
+                Beyond Admission<br>
+                <span
+                    style="background: linear-gradient(135deg, #1e40af, #2563eb, #0ea5e9); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">We
+                    Build Global Careers</span>
+            </h1>
+
+            <p class="hero-subtext"
+                style="font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: #475569; max-width: 800px; margin: 0 auto 3rem; line-height: 1.6;">
+                Unlock guaranteed admits to top international universities and secure high-impact global career
+                placements with Ayush EduVibe's verified success path.
+            </p>
+
+            <div class="hero-promo-wrapper" style="display: flex; justify-content: center;">
+                <div class="hero-promo-pill-new" onclick="openIeltsModal()">
+                    <span>🎯</span>
+                    <span class="promo-text-new">Get Your ₹18,000 IELTS Test Fee Sponsored →</span>
+                </div>
+            </div>
+
+            <style>
+                @keyframes bounce {
+
+                    0%,
+                    100% {
+                        transform: translateY(0);
+                    }
+
+                    50% {
+                        transform: translateY(-5px);
+                    }
+                }
+            </style>
+        </div>
+    </section>
+
+    <!-- Hero Showcase Image — FULL WIDTH -->
+    <section class="hero-banner">
+        <img src="assets/banner1.png" alt="Ayush EduVibe Showcase" class="hero-banner-img" loading="eager"
+            decoding="async" fetchpriority="high">
+    </section>
+
+    <!-- CTA Buttons Row — WITH GLASS EFFECT -->
+    <section class="cta-buttons-section">
+        <div class="container">
+            <div class="cta-buttons-row">
+
+                <!-- Primary: Check Eligibility -->
+                <button onclick="window.location.href='eligibility.html'" class="eli-cta-btn"
+                    style="border:none;cursor:pointer;">
+                    <span class="eli-cta-main">👉Are You Eligible?</span>
+                    <span class="eli-cta-sub">Find out in just 60 seconds ⏱️</span>
+                </button>
+
+                <!-- Secondary: Explore Colleges -->
+                <a href="study-abroad.html" class="explore-colleges-btn">
+                    Explore Colleges
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievement Highlights -->
+    <section class="highlights-section">
+        <div class="container">
+            <div class="highlights-grid">
+
+                <!-- Highlight 1 -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">🎓</div>
+                    <div class="highlight-body">
+                        <p class="highlight-stat">500+ Students Placed Globally</p>
+                        <p class="highlight-desc">Across the UK, Ireland, Canada, Australia, USA &amp; beyond</p>
+                    </div>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">💼</div>
+                    <div class="highlight-body">
+                        <p class="highlight-stat">100+ Students Secured Internships Abroad</p>
+                        <p class="highlight-desc">During their Master's programme — real experience, global edge</p>
+                    </div>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="highlight-card">
+                    <div class="highlight-icon">📊</div>
+                    <div class="highlight-body">
+                        <p class="highlight-stat">Consistently High Visa Approval Rate</p>
+                        <p class="highlight-desc">Structured applications. Strong documentation. Smart strategy.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services Grid -->
+    <section class="section services-premium-section">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="svc-section-header">
+                <span class="svc-section-tag">🚀 Our Services</span>
+                <h2 class="svc-section-title">Everything You Need to<br><span>Go Global</span></h2>
+                <p class="svc-section-desc">From university shortlisting to visa success — we've got your entire journey
+                    covered.</p>
+            </div>
+
+            <div class="services-premium-grid">
+
+                <!-- Card 1: Study Abroad -->
+                <div class="svc-card svc-card-animate" style="--card-delay: 0.1s">
+                    <div class="svc-card-accent svc-accent-blue"></div>
+                    <div class="svc-icon-wrap svc-icon-blue">
+                        <span class="svc-icon">✈️</span>
+                    </div>
+                    <h3 class="svc-title">Study Abroad</h3>
+                    <p class="svc-sub">Choose the right country, university &amp; career path.</p>
+                    <ul class="svc-list">
+                        <li><span class="svc-check">✔</span> Top universities (UK, USA, Canada, AUS)</li>
+                        <li><span class="svc-check">✔</span> Ranking &amp; ROI guidance</li>
+                        <li><span class="svc-check">✔</span> Application &amp; visa support</li>
+                    </ul>
+                    <div class="svc-btn-spacer"></div>
+                    <a href="study-abroad.html" class="svc-btn svc-btn-blue">
+                        <span class="svc-btn-text">Explore Countries</span>
+                        <span class="svc-btn-arrow"> </span>
+                    </a>
+                </div>
+
+                <!-- Card 2: Scholarship & Funding (MOST POPULAR) -->
+                <div class="svc-card-popular-wrapper svc-card-animate" style="--card-delay: 0.2s">
+                    <div class="svc-popular-badge">⭐ MOST POPULAR</div>
+                    <div class="svc-card svc-card-popular">
+                        <div class="svc-card-accent svc-accent-orange"></div>
+                        <div class="svc-icon-wrap svc-icon-orange">
+                            <span class="svc-icon">🎓</span>
+                        </div>
+                        <h3 class="svc-title">Scholarship &amp; Funding</h3>
+                        <p class="svc-sub">Get funded. Travel smarter.</p>
+                        <ul class="svc-list">
+                            <li><span class="svc-check">✔</span> Instant eligibility check (Free)</li>
+                            <li><span class="svc-check">✔</span> Scholarships + travel support</li>
+                            <li><span class="svc-check">✔</span> Limited sponsored student slots</li>
+                        </ul>
+                        <div class="svc-btn-spacer"></div>
+                        <button onclick="document.getElementById('eligibility-modal-overlay').classList.add('active')"
+                            class="svc-btn svc-btn-orange">
+                            <span class="svc-btn-text">Check Eligibility</span>
+                            <span class="svc-btn-arrow"> </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Exam Prep -->
+                <div class="svc-card svc-card-animate" style="--card-delay: 0.3s">
+                    <div class="svc-card-accent svc-accent-purple"></div>
+                    <div class="svc-icon-wrap svc-icon-purple">
+                        <span class="svc-icon">📝</span>
+                    </div>
+                    <h3 class="svc-title">Exam Prep</h3>
+                    <p class="svc-sub">Score higher. Go faster.</p>
+                    <ul class="svc-list">
+                        <li><span class="svc-check">✔</span> IELTS | PTE | DET | TOEFL</li>
+                        <li><span class="svc-check">✔</span> Free mock tests</li>
+                        <li><span class="svc-check">✔</span> Personal coaching available</li>
+                    </ul>
+                    <div class="svc-btn-spacer"></div>
+                    <a href="exams.html" class="svc-btn svc-btn-blue">
+                        <span class="svc-btn-text">Start Preparation</span>
+                        <span class="svc-btn-arrow"> </span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <style>
+            /* ===== SERVICES SECTION ===== */
+            .services-premium-section {
+                background: linear-gradient(180deg, #f0f4ff 0%, #f8faff 50%, #ffffff 100%);
+                padding: clamp(3.5rem, 8vw, 6rem) 0;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .services-premium-section::before {
+                content: '';
+                position: absolute;
+                top: -80px;
+                right: -80px;
+                width: 260px;
+                height: 260px;
+                background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 70%);
+                border-radius: 50%;
+                pointer-events: none;
+            }
+
+            .services-premium-section::after {
+                content: '';
+                position: absolute;
+                bottom: -60px;
+                left: -60px;
+                width: 200px;
+                height: 200px;
+                background: radial-gradient(circle, rgba(255, 107, 0, 0.05) 0%, transparent 70%);
+                border-radius: 50%;
+                pointer-events: none;
+            }
+
+            /* Section Header */
+            .svc-section-header {
+                text-align: center;
+                margin-bottom: clamp(2rem, 5vw, 3.5rem);
+            }
+
+            .svc-section-tag {
+                display: inline-block;
+                background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+                color: #2563eb;
+                font-size: 0.82rem;
+                font-weight: 700;
+                padding: 8px 20px;
+                border-radius: 100px;
+                letter-spacing: 0.04em;
+                margin-bottom: 1rem;
+                border: 1px solid rgba(37, 99, 235, 0.12);
+            }
+
+            .svc-section-title {
+                font-family: 'Poppins', 'Inter', sans-serif;
+                font-size: clamp(1.8rem, 5vw, 2.8rem);
+                font-weight: 900;
+                color: #0f172a;
+                line-height: 1.15;
+                margin: 0 0 1rem;
+                letter-spacing: -0.03em;
+            }
+
+            .svc-section-title span {
+                background: linear-gradient(135deg, #2563eb, #0ea5e9);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .svc-section-desc {
+                font-size: clamp(0.95rem, 2vw, 1.1rem);
+                color: #64748b;
+                max-width: 550px;
+                margin: 0 auto;
+                line-height: 1.6;
+            }
+
+            /* Grid */
+            .services-premium-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: clamp(1.25rem, 3vw, 2rem);
+                align-items: stretch;
+                width: 100%;
+            }
+
+            @media (max-width: 960px) {
+                .services-premium-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width: 640px) {
+                .services-premium-grid {
+                    grid-template-columns: 1fr;
+                    max-width: 420px;
+                    margin: 0 auto;
+                }
+            }
+
+            /* Card */
+            .svc-card {
+                background: #ffffff;
+                border-radius: 22px;
+                padding: 40px 30px 36px;
+                box-shadow: 0 4px 25px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                position: relative;
+                overflow: hidden;
+                transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease;
+                border: 1px solid rgba(226, 232, 240, 0.8);
+            }
+
+            .svc-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+            }
+
+            /* Gradient accent bar at top of card */
+            .svc-card-accent {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                border-radius: 22px 22px 0 0;
+            }
+
+            .svc-accent-blue {
+                background: linear-gradient(90deg, #2563eb, #60a5fa);
+            }
+
+            .svc-accent-orange {
+                background: linear-gradient(90deg, #FF6B00, #FFA500);
+            }
+
+            .svc-accent-purple {
+                background: linear-gradient(90deg, #7c3aed, #a78bfa);
+            }
+
+            /* Card entrance animation */
+            .svc-card-animate {
+                opacity: 0;
+                transform: translateY(30px);
+                animation: svcCardIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+                animation-delay: var(--card-delay, 0s);
+            }
+
+            @keyframes svcCardIn {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* ===== POPULAR CARD WRAPPER — Badge sits OUTSIDE overflow:hidden ===== */
+            .svc-card-popular-wrapper {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                padding-top: 20px;
+                /* Space for badge to sit above the card */
+            }
+
+            /* ===== POPULAR CARD — PREMIUM HIGHLIGHT ===== */
+            .svc-card-popular {
+                border: 2px solid rgba(255, 140, 0, 0.35);
+                box-shadow:
+                    0 8px 35px rgba(255, 107, 0, 0.12),
+                    0 2px 8px rgba(255, 107, 0, 0.06),
+                    0 0 0 1px rgba(255, 107, 0, 0.08);
+                padding-top: 36px;
+                background:
+                    radial-gradient(circle at top right, rgba(255, 165, 0, 0.08) 0%, transparent 50%),
+                    radial-gradient(circle at bottom left, rgba(255, 107, 0, 0.05) 0%, transparent 50%),
+                    linear-gradient(180deg, #fff8f0 0%, #fffcf8 20%, #ffffff 50%);
+                z-index: 2;
+                flex: 1;
+            }
+
+            .svc-card-popular .svc-card-accent {
+                height: 5px;
+            }
+
+            .svc-card-popular-wrapper:hover .svc-card-popular {
+                transform: translateY(-8px);
+                box-shadow:
+                    0 25px 60px rgba(255, 107, 0, 0.2),
+                    0 8px 20px rgba(255, 107, 0, 0.1),
+                    0 0 0 2px rgba(255, 140, 0, 0.2);
+                border-color: rgba(255, 140, 0, 0.5);
+            }
+
+            /* ===== MOST POPULAR Badge — Fully Visible Above Card ===== */
+            .svc-popular-badge {
+                position: absolute;
+                top: 4px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, #FF5F00 0%, #FF8C00 50%, #FFB347 100%);
+                color: #fff;
+                font-family: 'Poppins', 'Inter', sans-serif;
+                font-size: 0.82rem;
+                font-weight: 800;
+                letter-spacing: 0.14em;
+                padding: 10px 30px;
+                border-radius: 100px;
+                white-space: nowrap;
+                box-shadow:
+                    0 6px 22px rgba(255, 107, 0, 0.45),
+                    0 0 14px rgba(255, 165, 0, 0.25),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+                animation: badgePulseGlow 2.5s ease-in-out infinite;
+                border: 2px solid rgba(255, 255, 255, 0.35);
+                text-transform: uppercase;
+                z-index: 10;
+            }
+
+            @keyframes badgePulseGlow {
+
+                0%,
+                100% {
+                    box-shadow: 0 6px 22px rgba(255, 107, 0, 0.45), 0 0 14px rgba(255, 165, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+                    transform: translateX(-50%) scale(1);
+                }
+
+                50% {
+                    box-shadow: 0 8px 35px rgba(255, 107, 0, 0.6), 0 0 25px rgba(255, 165, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+                    transform: translateX(-50%) scale(1.05);
+                }
+            }
+
+            /* Popular card title */
+            .svc-card-popular .svc-title {
+                color: #1a1a2e;
+            }
+
+            /* Popular card button gets extra emphasis */
+            .svc-card-popular .svc-btn-orange {
+                padding: clamp(16px, 3.5vw, 20px) clamp(20px, 4vw, 30px);
+                font-size: clamp(1rem, 2.2vw, 1.1rem);
+                border-radius: 16px;
+                box-shadow: 0 8px 24px rgba(255, 107, 0, 0.4);
+            }
+
+            .svc-card-popular .svc-btn-orange:hover {
+                box-shadow: 0 12px 35px rgba(255, 107, 0, 0.55);
+            }
+
+            /* Icon */
+            .svc-icon-wrap {
+                width: 68px;
+                height: 68px;
+                border-radius: 18px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 22px;
+                border: 2px dashed;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .svc-card:hover .svc-icon-wrap {
+                transform: scale(1.08) rotate(-3deg);
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            }
+
+            /* Also trigger icon animation from wrapper hover */
+            .svc-card-popular-wrapper:hover .svc-icon-wrap {
+                transform: scale(1.08) rotate(-3deg);
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            }
+
+            .svc-icon-blue {
+                border-color: #93c5fd;
+                background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            }
+
+            .svc-icon-orange {
+                border-color: #fdba74;
+                background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            }
+
+            .svc-icon-purple {
+                border-color: #c4b5fd;
+                background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            }
+
+            .svc-icon {
+                font-size: 1.8rem;
+                line-height: 1;
+            }
+
+            /* Title & Description */
+            .svc-title {
+                font-family: 'Poppins', 'Inter', sans-serif;
+                font-size: clamp(1.2rem, 2.5vw, 1.35rem);
+                font-weight: 800;
+                color: #0f172a;
+                margin: 0 0 8px;
+                letter-spacing: -0.02em;
+            }
+
+            .svc-sub {
+                font-size: 0.93rem;
+                color: #64748b;
+                margin: 0 0 22px;
+                line-height: 1.6;
+            }
+
+            /* Checklist */
+            .svc-list {
+                list-style: none;
+                padding: 0;
+                margin: 0 0 10px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                flex: 1;
+            }
+
+            .svc-list li {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                font-size: 0.9rem;
+                color: #374151;
+                font-weight: 500;
+                line-height: 1.45;
+            }
+
+            .svc-check {
+                flex-shrink: 0;
+                width: 22px;
+                height: 22px;
+                background: linear-gradient(135deg, #22c55e, #16a34a);
+                color: #fff;
+                border-radius: 7px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.7rem;
+                font-weight: 900;
+                margin-top: 1px;
+                box-shadow: 0 2px 6px rgba(34, 197, 94, 0.25);
+            }
+
+            /* Extra spacer to push button DOWN */
+            .svc-btn-spacer {
+                height: clamp(18px, 4vw, 32px);
+                flex-shrink: 0;
+            }
+
+            /* CTA Button */
+            .svc-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                width: 100%;
+                padding: clamp(15px, 3.5vw, 18px) clamp(18px, 4vw, 28px);
+                border-radius: 14px;
+                font-family: 'Poppins', 'Inter', sans-serif;
+                font-size: clamp(0.95rem, 2vw, 1.05rem);
+                font-weight: 700;
+                text-align: center;
+                text-decoration: none;
+                border: none;
+                cursor: pointer;
+                transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                letter-spacing: 0.01em;
+                margin-top: auto;
+                position: relative;
+                z-index: 2;
+                overflow: hidden;
+            }
+
+            .svc-btn-text {
+                position: relative;
+                z-index: 2;
+            }
+
+            .svc-btn-arrow {
+                position: relative;
+                z-index: 2;
+                font-size: 1.15em;
+                transition: transform 0.3s ease;
+            }
+
+            .svc-btn:hover .svc-btn-arrow {
+                transform: translateX(4px);
+            }
+
+            /* Shimmer sweep on hover */
+            .svc-btn::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 60%;
+                height: 100%;
+                background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+                transition: left 0.5s ease;
+                pointer-events: none;
+                z-index: 1;
+            }
+
+            .svc-btn:hover::before {
+                left: 160%;
+            }
+
+            .svc-btn:hover {
+                transform: translateY(-3px);
+                text-decoration: none;
+            }
+
+            .svc-btn:active {
+                transform: translateY(0) scale(0.98);
+            }
+
+            /* Blue Button */
+            .svc-btn-blue {
+                background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+                color: #fff;
+                box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+            }
+
+            .svc-btn-blue:hover {
+                background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+                box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+                color: #fff;
+            }
+
+            /* Orange Button */
+            .svc-btn-orange {
+                background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 60%, #FFA500 100%);
+                color: #fff;
+                box-shadow: 0 6px 20px rgba(255, 107, 0, 0.35);
+            }
+
+            .svc-btn-orange:hover {
+                background: linear-gradient(135deg, #e85d00 0%, #FF6B00 60%, #FF8C00 100%);
+                box-shadow: 0 10px 30px rgba(255, 107, 0, 0.5);
+                color: #fff;
+            }
+
+            /* ===== RESPONSIVE ===== */
+            @media (max-width: 960px) {
+                .svc-card {
+                    padding: 36px 26px 32px;
+                }
+
+                .svc-card-popular {
+                    padding-top: 32px;
+                }
+
+                .svc-card-popular-wrapper {
+                    padding-top: 18px;
+                }
+            }
+
+            @media (max-width: 640px) {
+                .services-premium-section {
+                    padding: clamp(2.5rem, 6vw, 4rem) 0;
+                }
+
+                .svc-card {
+                    padding: 32px 22px 28px;
+                    border-radius: 18px;
+                }
+
+                .svc-card-popular {
+                    padding-top: 28px;
+                    border-width: 2px;
+                    border-color: rgba(255, 140, 0, 0.4);
+                }
+
+                .svc-card-popular-wrapper {
+                    padding-top: 16px;
+                }
+
+                .svc-card-popular-wrapper:hover .svc-card-popular {
+                    transform: translateY(-6px);
+                }
+
+                .svc-card-popular .svc-btn-orange {
+                    padding: 15px 20px;
+                    font-size: 1rem;
+                    border-radius: 14px;
+                }
+
+                .svc-icon-wrap {
+                    width: 58px;
+                    height: 58px;
+                    border-radius: 14px;
+                    margin-bottom: 18px;
+                }
+
+                .svc-icon {
+                    font-size: 1.5rem;
+                }
+
+                .svc-btn {
+                    padding: 14px 20px;
+                    border-radius: 12px;
+                }
+
+                .svc-btn-spacer {
+                    height: 16px;
+                }
+
+                .svc-section-header {
+                    margin-bottom: 2rem;
+                }
+
+                .svc-popular-badge {
+                    font-size: 0.75rem;
+                    padding: 8px 22px;
+                }
+            }
+
+            @media (max-width: 400px) {
+                .svc-card {
+                    padding: 28px 18px 24px;
+                }
+
+                .svc-card-popular {
+                    padding-top: 24px;
+                }
+
+                .svc-card-popular-wrapper {
+                    padding-top: 14px;
+                }
+
+                .svc-title {
+                    font-size: 1.15rem;
+                }
+
+                .svc-list li {
+                    font-size: 0.85rem;
+                }
+
+                .svc-btn {
+                    font-size: 0.92rem;
+                    padding: 13px 16px;
+                }
+
+                .svc-popular-badge {
+                    font-size: 0.7rem;
+                    padding: 7px 18px;
+                }
+            }
+        </style>
+    </section>
+
+
+    </section>
+
+
+
+    <!-- Guidance Steps Section -->
+    <section class="section guidance-section">
+        <div class="container">
+            <!-- Header for Guidance Section -->
+            <div class="guidance-header">
+                <h2>Step By Step Guide <br>To Studying Abroad</h2>
+                <p>
+                    Ayush EduVibe is a global education and career-development platform helping students achieve their
+                    dreams of studying abroad and gaining future-ready skills. We provide expert guidance in university
+                    admissions, visa consulting, and skill training in Artificial Intelligence, Data Analytics, Cloud
+                    Computing, and Software Development. With a 98% visa success rate and partnerships with top
+                    universities across the UK, USA, Canada, Australia, and Europe, Ayush EduVibe ensures that every
+                    student is prepared for academic and professional success in a rapidly changing world.
+                </p>
+            </div>
+
+            <div class="guidance-layout">
+                <!-- Sidebar Menu -->
+                <nav class="guidance-menu">
+                    <div class="guidance-item" onclick="switchGuidance(0)">
+                        <span class="g-icon">🔍</span> Research
+                    </div>
+                    <div class="guidance-item active" onclick="switchGuidance(1)">
+                        <span class="g-icon">💬</span> Free Consultation
+                    </div>
+                    <div class="guidance-item" onclick="switchGuidance(2)">
+                        <span class="g-icon">📝</span> Application
+                    </div>
+                    <div class="guidance-item" onclick="switchGuidance(3)">
+                        <span class="g-icon">💰</span> Financial Support
+                    </div>
+                    <div class="guidance-item" onclick="switchGuidance(4)">
+                        <span class="g-icon">🗣️</span> English Proficiency
+                    </div>
+                    <div class="guidance-item" onclick="switchGuidance(5)">
+                        <span class="g-icon">🎓</span> Getting Accepted
+                    </div>
+                    <div class="guidance-item" onclick="switchGuidance(6)">
+                        <span class="g-icon">📄</span> Student Visa
+                    </div>
+                    <div class="guidance-item" onclick="switchGuidance(7)">
+                        <span class="g-icon">✈️</span> Live Your Dream
+                    </div>
+                </nav>
+
+                <!-- Content Area -->
+                <div class="guidance-display">
+                    <!-- Specific Content for "Get In Touch" Active State -->
+                    <div class="guidance-panel active" id="guidance-panel-1">
+
+                        <div class="concentric-container concentric-top">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+                        <div class="concentric-container concentric-bottom">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+
+                        <div class="guidance-text-wrapper">
+                            <h2>Get In Touch With Our <br>Counsellors</h2>
+                            <p>Our counsellors use their experience and professional expertise to help you make the
+                                right choice. We take into consideration several factors, such as your specialisation,
+                                projected career options, preferences, personality and match them with universities
+                                which have the best faculty in your choice of courses.</p>
+                        </div>
+                        <div class="guidance-image-wrapper">
+                            <img src="assets/counselling.webp" alt="Counseling" class="guidance-img">
+                        </div>
+                    </div>
+
+                    <!-- Placeholder for other tabs (hidden by default) -->
+                    <!-- Research (0) -->
+                    <div class="guidance-panel" id="guidance-panel-0" style="display:none;">
+
+                        <div class="concentric-container concentric-top">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+                        <div class="concentric-container concentric-bottom">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+
+                        <div class="guidance-text-wrapper">
+                            <h2>Research</h2>
+                            <p style="text-align: justify;">Do a bit of research beforehand. In the beginning it
+                                definitely feels overwhelming, but the best way to go about it is by eliminating things
+                                that go against your interest or choice. If you can narrow down to a list of the
+                                institutions or courses, or even what kind of career path that you have in mind, it is
+                                easier to figure out the best way to go about it.</p>
+                        </div>
+                        <div class="guidance-image-wrapper">
+                            <img src="assets/research.jpg" alt="Research" class="guidance-img">
+                        </div>
+                    </div>
+                    <div class="guidance-panel" id="guidance-panel-2" style="display:none;">
+
+                        <div class="concentric-container concentric-top">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+                        <div class="concentric-container concentric-bottom">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+
+                        <div class="guidance-text-wrapper">
+                            <h2>Application</h2>
+                            <p>After selecting your preferred institution and course, it’s time to begin the application
+                                process. Your counsellor will guide you through every step, from organizing your
+                                documents and meeting the required criteria to submitting your application. We will be
+                                with you throughout the entire process, ensuring a smooth and successful application
+                                experience.</p>
+                        </div>
+                        <div class="guidance-image-wrapper">
+                            <img src="assets/application_transform.png" alt="Application Process" class="guidance-img">
+                        </div>
+                    </div>
+                    <div class="guidance-panel" id="guidance-panel-3" style="display:none;">
+
+                        <div class="concentric-container concentric-top">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+                        <div class="concentric-container concentric-bottom">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+
+                        <div class="guidance-text-wrapper">
+                            <h2>Financial Support</h2>
+                            <p>We offer complete support throughout the financial process, guiding you from
+                                understanding costs to securing education loans. Our consultancy partners with top
+                                lenders like Avanse, Credila, Auxilo, M Power, Prodigy, InCred, and nationalized banks
+                                including SBI, Canara Bank, and Bank of India, providing competitive rates and flexible
+                                repayment options to help you fund your studies with ease.</p>
+                        </div>
+                        <div class="guidance-image-wrapper">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaFFxk4a715e25Y_POa1xfxPeJMpkG8EMYsA&s"
+                                alt="Financial Support" class="guidance-img">
+                        </div>
+                    </div>
+                    <div class="guidance-panel" id="guidance-panel-4" style="display:none;">
+
+                        <div class="concentric-container concentric-top">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+                        <div class="concentric-container concentric-bottom">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+
+                        <div class="guidance-text-wrapper">
+                            <h2>Practice Your English Skills</h2>
+                            <p style="text-align: justify;">A number of institutions require English proficiency tests
+                                such as IELTS, PTE etc. We will provide you the necessary resources to help you clear
+                                the exam, but you need to put in work as well. Not only is the medium of instruction
+                                English, you would also need your language skills to navigate everyday life as well.</p>
+                        </div>
+                        <div class="guidance-image-wrapper">
+                            <img src="assets/english_typing.jpg" alt="Practice English" class="guidance-img">
+                        </div>
+                    </div>
+                    <div class="guidance-panel" id="guidance-panel-5" style="display:none;">
+
+                        <div class="concentric-container concentric-top">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+                        <div class="concentric-container concentric-bottom">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+
+                        <div class="guidance-text-wrapper">
+                            <h2>Getting Accepted</h2>
+                            <p style="text-align: justify;">The wait for the acceptance letter can be nerve-wrecking but
+                                we will always be there for any moral support or if you need help in choosing the right
+                                option out of the multiple courses and schools you have been accepted into. Once all is
+                                set, we will guide you through the next steps ahead.</p>
+                        </div>
+                        <div class="guidance-image-wrapper">
+                            <img src="assets/security_cloud.jpg" alt="Getting Accepted" class="guidance-img">
+                        </div>
+                    </div>
+                    <div class="guidance-panel" id="guidance-panel-6" style="display:none;">
+
+                        <div class="concentric-container concentric-top">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+                        <div class="concentric-container concentric-bottom">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+
+                        <div class="guidance-text-wrapper">
+                            <h2>Student Visa</h2>
+                            <p style="text-align: justify;">Simply enjoy the excitement of your acceptance and let us
+                                deal with the grunt work of getting your student visa done. We will streamline the
+                                entire process and help your sort, organise and apply so that you can get your student
+                                visa done without hassle.</p>
+                        </div>
+                        <div class="guidance-image-wrapper">
+                            <img src="assets/student_visa.jpg" alt="Student Visa" class="guidance-img">
+                        </div>
+                    </div>
+                    <div class="guidance-panel" id="guidance-panel-7" style="display:none;">
+
+                        <div class="concentric-container concentric-top">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+                        <div class="concentric-container concentric-bottom">
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                            <div class="concentric-ring"></div>
+                        </div>
+                        <div class="guidance-text-wrapper">
+                            <h2>Live Your Dream!</h2>
+                            <p style="text-align: justify;">Our support does not stop at getting you into a university.
+                                Once we get your visa done and you are all set to go, we will be right by your side,
+                                with any help you might need, such as finding accommodation, SIM cards, money exchange,
+                                bank account, health insurance and more.</p>
+                        </div>
+                        <div class="guidance-image-wrapper">
+                            <img src="assets/live_dream.jpg" alt="Live Your Dream" class="guidance-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ELIGIBILITY WIZARD MODAL ===== -->
+    <div id="eligibility-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="eli-modal-heading">
+        <div class="eli-modal-card">
+            <button class="eli-modal-close" onclick="closeEligibilityModal()" aria-label="Close">&times;</button>
+
+            <div class="eli-modal-title">
+                <h2 id="eli-modal-heading">Check Your Eligibility</h2>
+                <p>Complete these 3 steps to see your best options.</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="eli-wizard-progress">
+                <div class="eli-progress-fill" id="eliProgressBar"></div>
+                <div class="eli-step-dot active" id="eliDot1"></div>
+                <div class="eli-step-dot" id="eliDot2"></div>
+                <div class="eli-step-dot" id="eliDot3"></div>
+            </div>
+
+            <form id="eliModalForm" onsubmit="return false;">
+
+                <!-- STEP 1: Country -->
+                <div class="eli-step-content active" id="eliStep1">
+                    <h3 class="mb-2" style="text-align:center;">Step 1: Where do you want to study?</h3>
+                    <div class="eli-country-grid">
+
+                        <!-- USA -->
+                        <div class="eli-flag-card" onclick="eliSelectOption(this, 1)" data-value="USA" title="USA">
+                            <div class="eli-flag-img-wrap">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/1280px-Flag_of_the_United_States.svg.png"
+                                    alt="USA Flag" loading="lazy">
+                            </div>
+                            <div class="eli-flag-label">🇺🇸 USA</div>
+                        </div>
+
+                        <!-- UK -->
+                        <div class="eli-flag-card" onclick="eliSelectOption(this, 1)" data-value="United Kingdom"
+                            title="United Kingdom">
+                            <div class="eli-flag-img-wrap">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg"
+                                    alt="UK Flag" loading="lazy">
+                            </div>
+                            <div class="eli-flag-label">🇬🇧 UK</div>
+                        </div>
+
+                        <!-- Canada -->
+                        <div class="eli-flag-card" onclick="eliSelectOption(this, 1)" data-value="Canada"
+                            title="Canada">
+                            <div class="eli-flag-img-wrap">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Canada_%28Pantone%29.svg"
+                                    alt="Canada Flag" loading="lazy">
+                            </div>
+                            <div class="eli-flag-label">🇨🇦 Canada</div>
+                        </div>
+
+                        <!-- Australia -->
+                        <div class="eli-flag-card" onclick="eliSelectOption(this, 1)" data-value="Australia"
+                            title="Australia">
+                            <div class="eli-flag-img-wrap">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Flag_of_Australia_%28converted%29.svg"
+                                    alt="Australia Flag" loading="lazy">
+                            </div>
+                            <div class="eli-flag-label">🇦🇺 Australia</div>
+                        </div>
+
+                        <!-- Germany -->
+                        <div class="eli-flag-card" onclick="eliSelectOption(this, 1)" data-value="Germany"
+                            title="Germany">
+                            <div class="eli-flag-img-wrap">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg"
+                                    alt="Germany Flag" loading="lazy">
+                            </div>
+                            <div class="eli-flag-label">🇩🇪 Germany</div>
+                        </div>
+
+                        <!-- Other Countries -->
+                        <div class="eli-flag-card" id="eliOtherCountryBtn" onclick="eliHandleOtherCountry(this)"
+                            data-value="Other" title="Other Country">
+                            <div class="eli-flag-img-wrap">
+                                <img src="https://thumbs.dreamstime.com/b/flags-world-globe-sphere-13916510.jpg"
+                                    alt="World Globe" loading="lazy">
+                            </div>
+                            <div class="eli-flag-label">🌍 Other Country</div>
+                        </div>
+
+                    </div>
+
+                    <!-- Other Country Input -->
+                    <div id="eliOtherInput" style="display:none; margin-top:14px; animation: eliFadeIn 0.3s ease;">
+                        <div class="form-group" style="margin-bottom:0; text-align:left;">
+                            <label class="form-label" style="display:block; margin-bottom:8px;">Country Name</label>
+                            <input type="text" class="form-input" id="eliOtherName"
+                                placeholder="Enter your country name"
+                                oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,''); document.getElementById('eliOtherError').style.display='none';">
+                            <small id="eliOtherError"
+                                style="color:#ef4444; display:none; margin-top:5px; font-size:0.8rem;">Please enter your
+                                country name</small>
+                        </div>
+                    </div>
+                    <div class="eli-btn-wrapper" id="eliStep1NextWrapper" style="display:none; margin-top:16px;">
+                        <div style="flex-grow:1;"></div>
+                        <button class="btn btn-primary" style="min-width:150px;"
+                            onclick="eliValidateOtherAndNext()">Next Step &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Education Level -->
+                <div class="eli-step-content" id="eliStep2">
+                    <h3 class="mb-2" style="text-align:center;">Step 2: Current Education Level</h3>
+                    <div class="eli-options-list">
+                        <div class="eli-option-card" onclick="eliSelectOption(this, 2)" data-value="Undergraduate">
+                            <span>🎓</span> Undergraduate (12th Grade)
+                        </div>
+                        <div class="eli-option-card" onclick="eliSelectOption(this, 2)" data-value="Graduate">
+                            <span>📚</span> Graduate (Bachelor's)
+                        </div>
+                        <div class="eli-option-card" onclick="eliSelectOption(this, 2)" data-value="Postgraduate">
+                            <span>🏫</span> Postgraduate (Master's)
+                        </div>
+                        <div class="eli-option-card" onclick="eliSelectOption(this, 2)" data-value="PhD">
+                            <span>🔬</span> PhD / Doctorate
+                        </div>
+                        <div class="eli-option-card" onclick="eliSelectOption(this, 2)" data-value="Diploma">
+                            <span>📜</span> Diploma / Certificate
+                        </div>
+                    </div>
+                    <div class="eli-btn-wrapper">
+                        <button class="btn btn-secondary" onclick="eliPrevStep(1)">&larr; Back</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Personal Details -->
+                <div class="eli-step-content" id="eliStep3">
+                    <h3 class="mb-2" style="text-align:center;">Step 3: Tell us about you</h3>
+
+                    <div class="form-group text-left">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="eliName" placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group text-left">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="eliEmail" placeholder="name@example.com">
+                    </div>
+
+                    <div class="form-group text-left">
+                        <label class="form-label">Phone Number</label>
+                        <div style="display:flex; gap:10px;">
+                            <select class="form-input" id="eliCountryCode" style="width:120px; padding-right:5px;">
+                                <option value="+91">+91 (IN)</option>
+                                <option value="+1">+1 (US)</option>
+                                <option value="+44">+44 (UK)</option>
+                                <option value="+61">+61 (AU)</option>
+                                <option value="+49">+49 (DE)</option>
+                            </select>
+                            <input type="tel" class="form-input" id="eliPhone" placeholder="9876543210" maxlength="10"
+                                oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-full" id="eliSendOtpBtn"
+                            onclick="eliSendOTP()" style="margin-top:10px; font-size:0.9rem;">
+                            📨 Send Verification Code
+                        </button>
+                    </div>
+
+                    <!-- OTP Section -->
+                    <div id="eliOtpSection" style="display:none; margin-top:16px;">
+                        <label class="form-label">Enter 6-Digit Code</label>
+                        <div class="eli-otp-boxes">
+                            <input type="text" class="eli-otp-box" id="eliOtp1" maxlength="1" inputmode="numeric">
+                            <input type="text" class="eli-otp-box" id="eliOtp2" maxlength="1" inputmode="numeric">
+                            <input type="text" class="eli-otp-box" id="eliOtp3" maxlength="1" inputmode="numeric">
+                            <input type="text" class="eli-otp-box" id="eliOtp4" maxlength="1" inputmode="numeric">
+                            <input type="text" class="eli-otp-box" id="eliOtp5" maxlength="1" inputmode="numeric">
+                            <input type="text" class="eli-otp-box" id="eliOtp6" maxlength="1" inputmode="numeric">
+                        </div>
+                        <button type="button" class="btn btn-primary btn-full" onclick="eliVerifyOTP()">Verify &amp;
+                            Proceed</button>
+                        <div style="text-align:center; margin-top:10px;">
+                            <button type="button" id="eliResendBtn" class="eli-resend-btn"
+                                onclick="eliResendOTP()">Resend Code</button>
+                            <span id="eliTimer" class="eli-help-text"></span>
+                        </div>
+                    </div>
+
+                    <div class="eli-btn-wrapper" id="eliSubmitWrapper" style="display:none;">
+                        <button class="btn btn-secondary" onclick="eliPrevStep(2)">&larr; Back</button>
+                        <button class="btn btn-primary" style="min-width:150px;" onclick="eliSubmit()">Submit</button>
+                    </div>
+                    <div class="eli-btn-wrapper" id="eliInitialWrapper">
+                        <button class="btn btn-secondary" onclick="eliPrevStep(2)">&larr; Back</button>
+                        <button class="btn btn-primary" style="min-width:150px; opacity:0.5; cursor:not-allowed;"
+                            disabled>Submit</button>
+                    </div>
+                </div>
+
+                <!-- SUCCESS -->
+                <div class="eli-step-content" id="eliStepSuccess" style="text-align:center; padding:1rem 0;">
+                    <div class="eli-success-icon">🎉</div>
+                    <h2 style="color:var(--primary);">Eligibility Checked!</h2>
+                    <p>Great news! Based on your profile, you are eligible for <strong>15+ Universities</strong> in
+                        <span id="eliResCountry">your chosen country</span>.
+                    </p>
+                    <p style="color:var(--text-muted); margin-top:8px;">Our expert has been notified and will contact
+                        you at
+                        <strong id="eliResPhone">your phone</strong> or <strong id="eliResEmail">your email</strong>
+                        shortly.
+                    </p>
+                    <p style="color:var(--text-main); font-weight:500; margin-top:14px; font-size:1.05rem;">We will
+                        connect with you within 24 hours.</p>
+                    <button class="btn btn-primary btn-lg mt-2" onclick="closeEligibilityModal()">Close &times;</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    <!-- ===== END ELIGIBILITY MODAL ===== -->
+
+    <!-- ===== MODERN IELTS PROMO MODAL ===== -->
+    <div id="ieltsModalOverlay" class="ielts-modal-overlay">
+        <div class="ielts-modal-content">
+            <div class="ielts-modal-overlay-gradient"></div>
+            <button class="ielts-modal-close" onclick="closeIeltsModal()">&times;</button>
+
+            <div class="ielts-modal-body">
+                <h2 class="ielts-modal-heading">Get Your <span style="color: #ea580c;">₹18,000</span> <span
+                        style="color: #25D366;">IELTS</span> Test Fee Sponsored
+                    <br>by Ayush EduVibe
+                </h2>
+                <p class="ielts-modal-subtext"
+                    style="font-weight: 700; margin-top: 1rem; color: #E5E7EB; font-size: 0.9rem;">T&Cs Apply</p>
+
+                <div class="ielts-modal-btn-group">
+                    <a href="https://wa.me/916300810337" target="_blank" class="ielts-btn-wa">
+                        💬 Chat On WhatsApp
+                    </a>
+                    <a href="REGISTER/index.html" class="ielts-btn-reg">
+                        🚀 Claim Your IELTS Benefit
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        function switchGuidance(index) {
+            // Update Menu Items
+            document.querySelectorAll('.guidance-item').forEach((item, i) => {
+                if (i === index) item.classList.add('active');
+                else item.classList.remove('active');
+            });
+
+            // Update Content Panels
+            document.querySelectorAll('.guidance-panel').forEach(panel => {
+                panel.style.display = 'none';
+                panel.classList.remove('active');
+            });
+
+            const selectedPanel = document.getElementById('guidance-panel-' + index);
+            if (selectedPanel) {
+                // Flex for the main styled ones, block for others
+                selectedPanel.style.display = (index >= 0 && index <= 7) ? 'flex' : 'block';
+                if (index >= 0 && index <= 7) {
+                    selectedPanel.style.display = 'grid'; // Grid for the layout of the complex ones
+                }
+                selectedPanel.classList.add('active');
+            }
+        }
+    </script>
+
+    <!-- Stats / Trust -->
+    <section class="section" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="grid grid-4 text-center">
+                <div>
+                    <h2 style="color:var(--primary); margin-bottom:0;">500+</h2>
+                    <p>Students Placed</p>
+                </div>
+                <div>
+                    <h2 style="color:var(--secondary); margin-bottom:0;">5000+</h2>
+                    <p>Universities</p>
+                </div>
+                <div>
+                    <h2 style="color:var(--accent); margin-bottom:0;">100%</h2>
+                    <p>Scholarships Info</p>
+                </div>
+                <div>
+                    <h2 style="color:var(--accent); margin-bottom:0;">24/7</h2>
+                    <p>Support</p>
+                </div>
+            </div>
+            <p class="stats-tagline">Empowering Your Future with the Next-Gen Education</p>
+        </div>
+    </section>
+
+    <!-- ===== Testimonials Section ===== -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="testimonials-inner">
+            <!-- Section Heading -->
+            <div class="testimonials-header">
+                <!-- Prev button: top-left corner -->
+                <button class="t-nav-btn t-nav-prev" id="testimonialPrev" aria-label="Previous testimonials">
+                    &#8592; Prev
+                </button>
+
+                <!-- Center title block -->
+                <div class="t-header-center">
+                    <p class="testimonials-stars-row">&#11088;&#11088;&#11088;&#11088;&#11088;</p>
+                    <h2 class="testimonials-heading">Top Rated <span class="testimonials-heading-accent">by
+                            Students</span>
+                    </h2>
+                    <p class="testimonials-subheading">Real stories. Real results. Real lives changed.</p>
+                </div>
+
+                <!-- Next button: top-right corner -->
+                <button class="t-nav-btn t-nav-next" id="testimonialNext" aria-label="Next testimonials">
+                    Next &#8594;
+                </button>
+            </div>
+
+            <!-- Marquee Track Wrapper -->
+            <div class="testimonials-marquee-wrapper">
+                <div class="testimonials-track" id="testimonialTrack">
+
+                    <!-- Card 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"Hello ma'am. I've written my IELTS and got a 7 band overall.
+                            Thank you so much for supporting and paying my fee."</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">IE</div>
+                            <div>
+                                <p class="testimonial-name">IELTS Achiever</p>
+                                <p class="testimonial-tag">🎓 IELTS Band 7</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"Hey guys, small message from my end! I'm the living proof right
+                            here living in Canada. So grateful for all your support and guidance akka. Thank you for
+                            helping us change our lives. Trust the process and trust them guys."</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #f59e0b, #ef4444);">CA</div>
+                            <div>
+                                <p class="testimonial-name">Canada Resident</p>
+                                <p class="testimonial-tag">🍁 Now Living in Canada</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"Hi mam, I have seen your videos about IELTS and I am interested.
+                            I am planning for Italy with a scholarship subsidy. As a low-income family student, is it
+                            suitable for me?"</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #10b981, #059669);">IT</div>
+                            <div>
+                                <p class="testimonial-name">Italy Aspirant</p>
+                                <p class="testimonial-tag">🇮🇹 Scholarship Seeker</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"Finally got my USA Visa! The guidance on document preparation
+                            was impeccable. Can't wait to start my Master's journey at NYU. Highly recommended!"</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #3b82f6, #0ea5e9);">US</div>
+                            <div>
+                                <p class="testimonial-name">Master's Student</p>
+                                <p class="testimonial-tag">🇺🇸 NYU Aspirant</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"The PTE coaching here is top-notch. I improved my score from 58
+                            to 79 in just 3 weeks with their strategies. Truly life-changing service!"</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #ec4899, #d946ef);">PT</div>
+                            <div>
+                                <p class="testimonial-name">PTE Candidate</p>
+                                <p class="testimonial-tag">📝 PTE Score: 79</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Duplicates for seamless infinite loop -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"Hello ma'am. I've written my IELTS and got a 7 band overall.
+                            Thank you so much for supporting and paying my fee."</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">IE</div>
+                            <div>
+                                <p class="testimonial-name">IELTS Achiever</p>
+                                <p class="testimonial-tag">🎓 IELTS Band 7</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"Hey guys, small message from my end! I'm the living proof right
+                            here living in Canada. So grateful for all your support and guidance akka. Thank you for
+                            helping us change our lives. Trust the process and trust them guys."</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #f59e0b, #ef4444);">CA</div>
+                            <div>
+                                <p class="testimonial-name">Canada Resident</p>
+                                <p class="testimonial-tag">🍁 Now Living in Canada</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"Hi mam, I have seen your videos about IELTS and I am interested.
+                            I am planning for Italy with a scholarship subsidy. As a low-income family student, is it
+                            suitable for me?"</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #10b981, #059669);">IT</div>
+                            <div>
+                                <p class="testimonial-name">Italy Aspirant</p>
+                                <p class="testimonial-tag">🇮🇹 Scholarship Seeker</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"Finally got my USA Visa! The guidance on document preparation
+                            was impeccable. Can't wait to start my Master's journey at NYU. Highly recommended!"</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #3b82f6, #0ea5e9);">US</div>
+                            <div>
+                                <p class="testimonial-name">Master's Student</p>
+                                <p class="testimonial-tag">🇺🇸 NYU Aspirant</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-message">"The PTE coaching here is top-notch. I improved my score from 58
+                            to 79 in just 3 weeks with their strategies. Truly life-changing service!"</p>
+                        <div class="testimonial-footer-row">
+                            <div class="testimonial-avatar"
+                                style="background: linear-gradient(135deg, #ec4899, #d946ef);">PT</div>
+                            <div>
+                                <p class="testimonial-name">PTE Candidate</p>
+                                <p class="testimonial-tag">📝 PTE Score: 79</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /.testimonials-track -->
+            </div><!-- /.testimonials-marquee-wrapper -->
+        </div>
+    </section>
+    <!-- ===== End Testimonials ===== -->
+
+    <script>
+        /* ──────────────────────────────────────────────
+           TESTIMONIALS PREV / NEXT NAVIGATION
+           ──────────────────────────────────────────── */
+        (function () {
+            const track = document.getElementById('testimonialTrack');
+            const prevBtn = document.getElementById('testimonialPrev');
+            const nextBtn = document.getElementById('testimonialNext');
+
+            if (!track || !prevBtn || !nextBtn) return;
+
+            // Card width = CSS variable --t-card-width resolved to pixels
+            function getCardWidth() {
+                const card = track.querySelector('.testimonial-card');
+                if (!card) return 300;
+                const gap = parseFloat(getComputedStyle(track).gap) || 20;
+                return card.offsetWidth + gap;
+            }
+
+            // Track the manual offset applied by button clicks
+            let manualOffset = 0;
+            let resumeTimer = null;
+
+            function pauseMarquee() {
+                track.style.animationPlayState = 'paused';
+            }
+
+            function resumeMarquee() {
+                // Remove inline transform so CSS animation takes over again
+                track.style.transition = 'none';
+                track.style.transform = '';
+                requestAnimationFrame(() => {
+                    track.style.animationPlayState = 'running';
+                });
+                manualOffset = 0;
+            }
+
+            function nudge(direction) {
+                // 1. Pause the CSS marquee
+                pauseMarquee();
+
+                // 2. Get current computed transform
+                const matrix = new DOMMatrix(getComputedStyle(track).transform);
+                const currentX = matrix.m41;
+
+                // 3. Shift by one card in the desired direction
+                const step = getCardWidth() * direction;
+                manualOffset = currentX + step;
+
+                track.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                track.style.transform = `translateX(${manualOffset}px)`;
+
+                // 4. Press feedback on button
+                const btn = direction < 0 ? nextBtn : prevBtn;
+                btn.classList.add('pressed');
+                setTimeout(() => btn.classList.remove('pressed'), 300);
+
+                // 5. Auto-resume after 3 s of inactivity
+                clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(resumeMarquee, 3000);
+            }
+
+            prevBtn.addEventListener('click', () => nudge(+1));   // go backward → slide right
+            nextBtn.addEventListener('click', () => nudge(-1));   // go forward  → slide left
+        })();
+    </script>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <div class="footer-logo">AYUSH<span>EDUVIBE</span></div>
+                    <p class="footer-desc">Simplifying international education. From selecting your dream country to
+                        securing your global career, we guide you every step of the way.</p>
+
+                    <!-- Connect With Us Section -->
+                    <div class="footer-social-container">
+                        <h4>Connect With Us</h4>
+                        <div class="social-icons-row">
+                            <a href="https://www.facebook.com/share/16bSWCSe5X/" target="_blank"
+                                class="social-icon-link facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 5.05 3.75 9.21 8.65 9.89v-6.99H8.14V12h2.55V9.79c0-2.5 1.51-3.89 3.77-3.89 1.08 0 2.22.19 2.22.19v2.44h-1.25c-1.24 0-1.63.77-1.63 1.56V12h2.75l-.44 2.91h-2.31v6.99c4.9-.68 8.65-4.84 8.65-9.89 0-5.5-4.46-9.96-9.96-9.96z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/ayush_eduvibe_privatelimited?igsh=eWtjMXlhajhjMXI5"
+                                target="_blank" class="social-icon-link instagram" title="Instagram">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M7.75 2h8.5c3.18 0 5.75 2.57 5.75 5.75v8.5c0 3.18-2.57 5.75-5.75 5.75h-8.5c-3.18 0-5.75-2.57-5.75-5.75v-8.5c0-3.18 2.57-5.75 5.75-5.75zm0 1.5c-2.35 0-4.25 1.9-4.25 4.25v8.5c0 2.35 1.9 4.25 4.25 4.25h8.5c2.35 0 4.25-1.9 4.25-4.25v-8.5c0-2.35-1.9-4.25-4.25-4.25h-8.5zm8.5 2c.41 0 .75.34.75.75s-.34.75-.75.75-.75-.34-.75-.75.34-.75.75-.75zm-4.25 2.25c2.35 0 4.25 1.9 4.25 4.25s-1.9 4.25-4.25 4.25-4.25-1.9-4.25-4.25 1.9-4.25 4.25-4.25zm0 1.5c-1.52 0-2.75 1.23-2.75 2.75s1.23 2.75 2.75 2.75 2.75-1.23 2.75-2.75-1.23-2.75-2.75-2.75z" />
+                                </svg>
+                            </a>
+                            <a href="https://m.youtube.com/@AyushEduVibe" target="_blank"
+                                class="social-icon-link youtube" title="YouTube">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M23.5 6.19c-.27-1.03-1.08-1.83-2.11-2.11C19.5 3.54 12 3.54 12 3.54s-7.5 0-9.39.54c-1.03.28-1.84 1.08-2.11 2.11C0 8.08 0 12 0 12s0 3.92.51 5.81c.27 1.03 1.08 1.83 2.11 2.11 1.89.54 9.39.54 9.39.54s7.5 0 9.39-.54c1.03-.28 1.84-1.08 2.11-2.11.51-1.89.51-5.81.51-5.81s0-3.92-.51-5.81zM9.54 15.56V8.44L15.81 12l-6.27 3.56z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Links Section Wrapper -->
+                <div class="footer-links-wrapper">
+                    <!-- Resources -->
+                    <div class="footer-column">
+                        <h4>RESOURCES</h4>
+                        <ul>
+                            <li><a href="study-abroad.html">Countries</a></li>
+                            <li><a href="eligibility.html">Eligibility Tool</a></li>
+                            <li><a href="jobs.html">Career Paths</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Details -->
+                    <div class="footer-column contact-column">
+                        <h4>Contact Details</h4>
+                        <div class="contact-info">
+
+                            <!-- Location -->
+                            <div
+                                style="display:flex; align-items:flex-start; gap:8px; margin-bottom:14px; color:#9ca3af; font-size:0.9rem;">
+                                <span style="margin-top:2px;">📍</span>
+                                <span>Kokapet, Hyderabad</span>
+                            </div>
+
+                            <!-- Phone Highlight Card -->
+                            <a href="tel:+916300810337" class="footer-contact-card footer-contact-phone">
+                                <div class="footer-contact-icon" style="background: rgba(37,99,235,0.15);">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#60a5fa">
+                                        <path
+                                            d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V21a1 1 0 01-1 1A17 17 0 013 5a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.02z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div
+                                        style="font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">
+                                        Phone</div>
+                                    <div
+                                        style="font-size:0.95rem; font-weight:800; color:#ffffff; letter-spacing:0.3px;">
+                                        +91-6300810337</div>
+                                </div>
+                                <span class="footer-contact-arrow">→</span>
+                            </a>
+
+                            <!-- Email Highlight Card -->
+                            <a href="mailto:info@aevibe.in" class="footer-contact-card footer-contact-email">
+                                <div class="footer-contact-icon" style="background: rgba(16,185,129,0.15);">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#34d399">
+                                        <path
+                                            d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 2l-8 5-8-5h16zm0 12H4V9l8 5 8-5v9z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div
+                                        style="font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">
+                                        Email</div>
+                                    <div
+                                        style="font-size:0.9rem; font-weight:800; color:#ffffff; letter-spacing:0.3px;">
+                                        info@aevibe.in</div>
+                                </div>
+                                <span class="footer-contact-arrow">→</span>
+                            </a>
+
+                            <!-- WhatsApp Row -->
+                            <div class="whatsapp-inline">
+                                <span>Chat on</span>
+                                <a href="https://wa.me/916300810337" target="_blank" class="whatsapp-icon-link"
+                                    aria-label="Chat on WhatsApp">
+                                    <svg viewBox="0 0 24 24" fill="#25D366">
+                                        <path
+                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.393 0 12.03c0 2.123.554 4.197 1.607 6.002L0 24l6.117-1.605a11.803 11.803 0 005.925 1.586h.005c6.635 0 12.032-5.394 12.036-12.032A11.84 11.84 0 0020.464 3.488z" />
+                                    </svg>
+                                </a>
+                                <span style="color:#25D366; font-weight:700; letter-spacing:0.5px;">WhatsApp</span>
+                            </div>
+
+                            <!-- Business Hours -->
+                            <div
+                                style="margin-top:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:10px; padding:10px 12px;">
+                                <div
+                                    style="font-size:0.72rem; color:#9ca3af; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">
+                                    🕐 Business Hours</div>
+                                <div
+                                    style="font-size:0.82rem; color:#d1d5db; display:flex; justify-content:space-between;">
+                                    <span>Mon–Fri</span><span style="color:#fff; font-weight:600;">9:00AM –
+                                        6:30PM</span>
+                                </div>
+                                <div
+                                    style="font-size:0.82rem; color:#d1d5db; display:flex; justify-content:space-between; margin-top:4px;">
+                                    <span>Sat–Sun</span><span style="color:#fff; font-weight:600;">8:30AM –
+                                        3:30PM</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Map Card -->
+                    <div class="footer-map-section" style="padding-top: 5px;">
+                        <a href="https://share.google/eMYNKnAnYvx1q9sQ4" target="_blank" rel="noopener noreferrer"
+                            class="footer-map-card" title="View our location on Google Maps">
+                            <div class="footer-map-img-wrap">
+                                <img src="assets/location_map.png"
+                                    alt="EIPL Apila, Gandipet Main Rd, Kokapet, Hyderabad" class="footer-map-img">
+                            </div>
+                            <div class="footer-map-label">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" width="14" height="14">
+                                    <path
+                                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                                        fill="currentColor" />
+                                </svg>
+                                View on Google Maps
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/916300810337" target="_blank" class="floating-whatsapp"
+                    aria-label="Contact us on WhatsApp">
+                    <span class="wa-prompt"><span class="wa-online-dot"></span> Talk with Expert</span>
+                    <svg viewBox="0 0 24 24" class="whatsapp-logo-float" fill="#FFF">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.393 0 12.03c0 2.123.554 4.197 1.607 6.002L0 24l6.117-1.605a11.803 11.803 0 005.925 1.586h.005c6.635 0 12.032-5.394 12.036-12.032A11.84 11.84 0 0020.464 3.488z" />
+                    </svg>
+                </a>
+            </div>
+
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ayush EduVibe. Built for outcomes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ============================================
+           ELIGIBILITY MODAL LOGIC (index.html)
+           ============================================ */
+        let eliCurrentStep = 1;
+        let eliFormData = { country: '', education: '', name: '', email: '', phone: '' };
+        let eliIsVerified = false;
+        let eliOtpTimer = null;
+
+        function openEligibilityModal() {
+            const overlay = document.getElementById('eligibility-modal-overlay');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            // Reset state
+            eliCurrentStep = 1;
+            eliFormData = { country: '', education: '', name: '', email: '', phone: '' };
+            eliGeneratedOTP = null;
+            eliIsVerified = false;
+            if (eliOtpTimer) { clearInterval(eliOtpTimer); eliOtpTimer = null; }
+            eliResetForm();
+        }
+
+        // Study Abroad card → navigate to the Study Abroad page
+        function openStudyAbroadModal() {
+            window.location.href = 'study-abroad.html';
+        }
+
+        function closeEligibilityModal() {
+            document.getElementById('eligibility-modal-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close on outside click
+        document.getElementById('eligibility-modal-overlay').addEventListener('click', function (e) {
+            if (e.target === this) closeEligibilityModal();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeEligibilityModal();
+        });
+
+        function eliResetForm() {
+            // Reset all steps
+            document.querySelectorAll('.eli-step-content').forEach(s => s.classList.remove('active'));
+            document.getElementById('eliStep1').classList.add('active');
+
+            // Clear option selections (both flag cards and plain option cards)
+            document.querySelectorAll('.eli-flag-card, .eli-option-card').forEach(c => c.classList.remove('selected'));
+
+            // Hide Other Country
+            document.getElementById('eliOtherInput').style.display = 'none';
+            document.getElementById('eliStep1NextWrapper').style.display = 'none';
+            if (document.getElementById('eliOtherName')) document.getElementById('eliOtherName').value = '';
+            if (document.getElementById('eliOtherError')) document.getElementById('eliOtherError').style.display = 'none';
+
+            // Clear step 3 fields
+            ['eliName', 'eliEmail', 'eliPhone'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('eliCountryCode').value = '+91';
+
+            // OTP section
+            document.getElementById('eliOtpSection').style.display = 'none';
+            document.getElementById('eliSendOtpBtn').style.display = 'block';
+            document.getElementById('eliSendOtpBtn').disabled = false;
+            document.getElementById('eliSendOtpBtn').innerText = '📨 Send Verification Code';
+            ['eliOtp1', 'eliOtp2', 'eliOtp3', 'eliOtp4', 'eliOtp5', 'eliOtp6'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            // Submit wrappers
+            document.getElementById('eliSubmitWrapper').style.display = 'none';
+            document.getElementById('eliInitialWrapper').style.display = 'flex';
+
+            // Remove any dynamically added verified message
+            const existing = document.getElementById('eliVerifiedMsg');
+            if (existing) existing.remove();
+
+            eliUpdateProgress(1);
+        }
+
+        function eliSelectOption(element, step) {
+            if (step === 1) {
+                document.getElementById('eliOtherInput').style.display = 'none';
+                document.getElementById('eliStep1NextWrapper').style.display = 'none';
+            }
+            // Deselect siblings — works for both .eli-flag-card (step 1) and .eli-option-card (step 2)
+            const parent = element.closest('.eli-country-grid, .eli-options-list');
+            if (parent) parent.querySelectorAll('.eli-flag-card, .eli-option-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const value = element.getAttribute('data-value') || element.innerText.split('\n')[0].trim();
+            if (step === 1) eliFormData.country = value;
+            if (step === 2) eliFormData.education = value;
+
+            setTimeout(() => eliNextStep(step + 1), 300);
+        }
+
+        function eliHandleOtherCountry(element) {
+            const parent = element.closest('.eli-country-grid');
+            if (parent) parent.querySelectorAll('.eli-flag-card, .eli-option-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('eliOtherInput').style.display = 'block';
+            document.getElementById('eliStep1NextWrapper').style.display = 'flex';
+            document.getElementById('eliOtherName').focus();
+        }
+
+        function eliValidateOtherAndNext() {
+            const val = document.getElementById('eliOtherName').value.trim();
+            if (!val) {
+                document.getElementById('eliOtherError').style.display = 'block';
+                return;
+            }
+            eliFormData.country = val;
+            eliNextStep(2);
+        }
+
+        function eliNextStep(step) {
+            document.querySelectorAll('.eli-step-content').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('eliStep' + step);
+            if (target) { target.classList.add('active'); }
+            eliUpdateProgress(step);
+            eliCurrentStep = step;
+            // Scroll modal to top
+            const card = document.querySelector('.eli-modal-card');
+            if (card) card.scrollTop = 0;
+        }
+
+        function eliPrevStep(step) {
+            document.querySelectorAll('.eli-step-content').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('eliStep' + step);
+            if (target) { target.classList.add('active'); }
+            eliUpdateProgress(step);
+            eliCurrentStep = step;
+            const card = document.querySelector('.eli-modal-card');
+            if (card) card.scrollTop = 0;
+        }
+
+        function eliUpdateProgress(step) {
+            document.querySelectorAll('.eli-step-dot').forEach((dot, idx) => {
+                if (idx + 1 <= step) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+            const bar = document.getElementById('eliProgressBar');
+            if (step === 1) bar.style.width = '0%';
+            else if (step === 2) bar.style.width = '50%';
+            else if (step >= 3) bar.style.width = '100%';
+        }
+
+        function eliSetupOTPInputs() {
+            const ids = ['eliOtp1', 'eliOtp2', 'eliOtp3', 'eliOtp4', 'eliOtp5', 'eliOtp6'];
+            const inputs = ids.map(id => document.getElementById(id));
+            inputs.forEach((input, i) => {
+                input.addEventListener('input', () => {
+                    if (input.value && i < 5) inputs[i + 1].focus();
+                });
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !input.value && i > 0) inputs[i - 1].focus();
+                });
+            });
+        }
+
+        function eliSendOTP() {
+            const phone = document.getElementById('eliPhone').value;
+            if (!phone || phone.length < 10) {
+                return alert('Please enter a valid 10-digit mobile number');
+            }
+            const name = document.getElementById('eliName').value.trim();
+            const email = document.getElementById('eliEmail').value.trim();
+            if (!name) return alert('Please enter your full name before sending OTP.');
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert('Please enter a valid email address before sending OTP.');
+
+            const btn = document.getElementById('eliSendOtpBtn');
+            btn.disabled = true;
+            btn.innerText = 'Sending...';
+
+            // ── Send OTP via real backend ─────────────────────────────────────
+            const _otpFd = new FormData();
+            _otpFd.append('phone', phone);
+            _otpFd.append('form_type', 'eligibility');
+
+            fetch('/backend/send_otp.php', { method: 'POST', body: _otpFd })
+                .then(r => r.json().catch(() => ({ success: false, message: 'Server error. Please try again.' })))
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('eliOtpSection').style.display = 'block';
+                        btn.style.display = 'none';
+                        eliSetupOTPInputs();
+                        document.getElementById('eliOtp1').focus();
+                        eliStartResendTimer();
+                    } else {
+                        alert(data.message || 'Failed to send OTP. Please try again.');
+                        btn.disabled = false;
+                        btn.innerText = '📨 Send Verification Code';
+                    }
+                })
+                .catch(() => {
+                    alert('Network error. Please check your connection and try again.');
+                    btn.disabled = false;
+                    btn.innerText = '📨 Send Verification Code';
+                });
+        }
+
+        async function eliVerifyOTP() {
+            const ids = ['eliOtp1', 'eliOtp2', 'eliOtp3', 'eliOtp4', 'eliOtp5', 'eliOtp6'];
+            const otpValue = ids.map(id => document.getElementById(id).value).join('');
+            if (otpValue.length !== 6) return alert('Please enter the full 6-digit code');
+
+            const verifyBtn = document.querySelector('#eliOtpSection .btn-primary');
+            if (verifyBtn) { verifyBtn.disabled = true; verifyBtn.innerText = 'Verifying...'; }
+
+            try {
+                const _vfd = new FormData();
+                _vfd.append('action', 'verify_otp');
+                _vfd.append('otp', otpValue);
+                const res = await fetch('/backend/verify_eligibility.php', { method: 'POST', body: _vfd });
+                const data = await res.json().catch(() => ({ success: false, message: 'Server error.' }));
+
+                if (data.success) {
+                    eliIsVerified = true;
+                    document.getElementById('eliOtpSection').style.display = 'none';
+                    document.getElementById('eliInitialWrapper').style.display = 'none';
+                    document.getElementById('eliSubmitWrapper').style.display = 'flex';
+                    const _existing = document.getElementById('eliVerifiedMsg');
+                    if (_existing) _existing.remove();
+                    const msg = document.createElement('p');
+                    msg.id = 'eliVerifiedMsg';
+                    msg.style.cssText = 'color:var(--accent); font-weight:600; margin:10px 0;';
+                    msg.innerText = '✓ Mobile Verified';
+                    document.getElementById('eliStep3').insertBefore(msg, document.getElementById('eliSubmitWrapper'));
+                } else {
+                    alert(data.message || '✗ Invalid OTP. Please try again.');
+                    if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.innerText = 'Verify & Proceed'; }
+                }
+            } catch (err) {
+                alert('Network error. Please try again.');
+                if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.innerText = 'Verify & Proceed'; }
+            }
+        }
+
+        function eliResendOTP() { eliSendOTP(); }
+
+        function eliStartResendTimer() {
+            let timeLeft = 60;
+            const timerEl = document.getElementById('eliTimer');
+            const resendBtn = document.getElementById('eliResendBtn');
+            resendBtn.disabled = true;
+            if (eliOtpTimer) clearInterval(eliOtpTimer);
+            eliOtpTimer = setInterval(() => {
+                timeLeft--;
+                timerEl.innerText = `Resend in ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(eliOtpTimer);
+                    timerEl.innerText = '';
+                    resendBtn.disabled = false;
+                }
+            }, 1000);
+        }
+
+        async function eliSubmit() {
+            const name = document.getElementById('eliName').value.trim();
+            const email = document.getElementById('eliEmail').value.trim();
+            const phone = document.getElementById('eliPhone').value.trim();
+            const code = document.getElementById('eliCountryCode').value;
+
+            if (!name || !email) return alert('Please enter your name and email.');
+            if (!eliIsVerified) return alert('Please verify your mobile number first.');
+
+            const _subBtn = document.querySelector('#eliSubmitWrapper .btn-primary');
+            if (_subBtn) { _subBtn.disabled = true; _subBtn.innerText = 'Submitting...'; }
+
+            try {
+                const _sfd = new FormData();
+                _sfd.append('action', 'submit');
+                _sfd.append('name', name);
+                _sfd.append('email', email);
+                _sfd.append('phone', phone);
+                _sfd.append('country_code', code);
+                _sfd.append('country', eliFormData.country || '');
+                _sfd.append('education', eliFormData.education || '');
+
+                const res = await fetch('/backend/verify_eligibility.php', { method: 'POST', body: _sfd });
+                const data = await res.json().catch(() => ({ success: false, message: 'Server error.' }));
+
+                if (data.success) {
+                    eliFormData.name = name;
+                    eliFormData.email = email;
+                    eliFormData.phone = code + ' ' + phone;
+
+                    document.getElementById('eliResCountry').innerText = eliFormData.country || 'your chosen country';
+                    document.getElementById('eliResPhone').innerText = eliFormData.phone;
+                    document.getElementById('eliResEmail').innerText = eliFormData.email;
+
+                    document.querySelectorAll('.eli-step-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('eliStepSuccess').classList.add('active');
+                    document.querySelector('.eli-wizard-progress').style.opacity = '0';
+                    const card = document.querySelector('.eli-modal-card');
+                    if (card) card.scrollTop = 0;
+                } else {
+                    alert(data.message || 'Submission failed. Please try again.');
+                    if (_subBtn) { _subBtn.disabled = false; _subBtn.innerText = 'Submit'; }
+                }
+            } catch (err) {
+                alert('Network error. Please try again.');
+                if (_subBtn) { _subBtn.disabled = false; _subBtn.innerText = 'Submit'; }
+            }
+        }
+
+
+        /* ============================================
+           IELTS PROMO MODAL LOGIC
+           ============================================ */
+        function openIeltsModal() {
+            document.getElementById('ieltsModalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeIeltsModal() {
+            document.getElementById('ieltsModalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeIeltsModal();
+                if (typeof closeEligibilityModal === 'function') closeEligibilityModal();
+            }
+        });
+    </script>
+
+
+
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="branch_data.js"></script>
+    <script src="eligibility-modal.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

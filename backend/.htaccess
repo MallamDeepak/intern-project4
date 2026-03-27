@@ -1,0 +1,31 @@
+# ============================================================
+#  Ayush EduVibe — Backend Directory Security (.htaccess)
+#  Blocks direct browser access to sensitive files.
+# ============================================================
+
+# ── Block direct access to sensitive/config files ──────────
+<FilesMatch "\.(env|json|lock|sql|md|txt|log|sh)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# ── Block access to hidden files (dot-files) ───────────────
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# ── Disable directory listing ──────────────────────────────
+Options -Indexes
+
+# ── Block access to vendor source files directly ──────────
+<FilesMatch "\.(php)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# ── Prevent access to composer internals ──────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^vendor/ - [F,L]
+</IfModule>

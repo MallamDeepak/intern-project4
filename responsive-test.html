@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Design Test - AYUSH EDUVIBE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .device-info {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .breakpoint-indicator {
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .test-section {
+            margin-bottom: 30px;
+        }
+
+        .test-section h2 {
+            color: #111827;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #f9fafb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            background: #10b981;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .btn-test {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            margin: 10px 10px 10px 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-test:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .warning strong {
+            color: #92400e;
+        }
+
+        /* Responsive breakpoint display */
+        .breakpoint-name {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .breakpoint-name {
+                display: block;
+            }
+
+            .breakpoint-name::after {
+                content: '📱 Extra Small Mobile (≤480px)';
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 640px) {
+            .breakpoint-name {
+                display: block;
+            }
+
+            .breakpoint-name::after {
+                content: '📱 Large Mobile (481px-640px)';
+            }
+        }
+
+        @media (min-width: 641px) and (max-width: 768px) {
+            .breakpoint-name {
+                display: block;
+            }
+
+            .breakpoint-name::after {
+                content: '📱 Tablet Portrait (641px-768px)';
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .breakpoint-name {
+                display: block;
+            }
+
+            .breakpoint-name::after {
+                content: '💻 Tablet Landscape (769px-1024px)';
+            }
+        }
+
+        @media (min-width: 1025px) and (max-width: 1280px) {
+            .breakpoint-name {
+                display: block;
+            }
+
+            .breakpoint-name::after {
+                content: '🖥️ Desktop Small (1025px-1280px)';
+            }
+        }
+
+        @media (min-width: 1281px) {
+            .breakpoint-name {
+                display: block;
+            }
+
+            .breakpoint-name::after {
+                content: '🖥️ Desktop Large (≥1281px)';
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1>🎨 Responsive Design Test</h1>
+        <p class="subtitle">AYUSH EDUVIBE Portal Login Page</p>
+
+        <div class="breakpoint-indicator">
+            <div class="breakpoint-name"></div>
+        </div>
+
+        <div class="device-info">
+            <h3 style="margin-bottom: 10px;">📊 Current Device Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Screen Width</div>
+                    <div class="info-value" id="screenWidth">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Screen Height</div>
+                    <div class="info-value" id="screenHeight">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Viewport Width</div>
+                    <div class="info-value" id="viewportWidth">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Viewport Height</div>
+                    <div class="info-value" id="viewportHeight">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Device Pixel Ratio</div>
+                    <div class="info-value" id="pixelRatio">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Orientation</div>
+                    <div class="info-value" id="orientation">-</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>✅ Responsive Features Implemented</h2>
+            <ul class="checklist">
+                <li>Name input field added with icon and validation</li>
+                <li>Mobile-optimized form layouts (320px+)</li>
+                <li>Tablet-optimized spacing and sizing (641px+)</li>
+                <li>Desktop-optimized card width (1025px+)</li>
+                <li>Touch-friendly button sizes (min 44px)</li>
+                <li>Proper font scaling across all devices</li>
+                <li>Optimized icon sizes and spacing</li>
+                <li>Responsive OTP input field</li>
+                <li>Landscape mode adjustments</li>
+                <li>High DPI display support</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h2>🧪 Testing Instructions</h2>
+            <ol style="padding-left: 20px; line-height: 2;">
+                <li>Resize your browser window to test different breakpoints</li>
+                <li>Use browser DevTools (F12) to simulate mobile devices</li>
+                <li>Test both portrait and landscape orientations</li>
+                <li>Verify all form fields are easily tappable on mobile</li>
+                <li>Check that text is readable without zooming</li>
+                <li>Ensure no horizontal scrolling occurs</li>
+            </ol>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Important:</strong> Always test on real devices when possible. Simulators may not accurately
+            represent touch interactions and performance.
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="portal-login.html" class="btn-test">🚀 Test Portal Login Page</a>
+            <a href="index.html" class="btn-test">🏠 Back to Home</a>
+        </div>
+
+        <div class="test-section" style="margin-top: 40px;">
+            <h2>📱 Common Device Resolutions to Test</h2>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px;">
+                <div style="background: #f9fafb; padding: 15px; border-radius: 8px;">
+                    <strong>iPhone SE</strong><br>
+                    375 × 667 px
+                </div>
+                <div style="background: #f9fafb; padding: 15px; border-radius: 8px;">
+                    <strong>iPhone 12/13</strong><br>
+                    390 × 844 px
+                </div>
+                <div style="background: #f9fafb; padding: 15px; border-radius: 8px;">
+                    <strong>Samsung Galaxy S21</strong><br>
+                    360 × 800 px
+                </div>
+                <div style="background: #f9fafb; padding: 15px; border-radius: 8px;">
+                    <strong>iPad Mini</strong><br>
+                    768 × 1024 px
+                </div>
+                <div style="background: #f9fafb; padding: 15px; border-radius: 8px;">
+                    <strong>iPad Pro</strong><br>
+                    1024 × 1366 px
+                </div>
+                <div style="background: #f9fafb; padding: 15px; border-radius: 8px;">
+                    <strong>Desktop HD</strong><br>
+                    1920 × 1080 px
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateDeviceInfo() {
+            document.getElementById('screenWidth').textContent = screen.width + 'px';
+            document.getElementById('screenHeight').textContent = screen.height + 'px';
+            document.getElementById('viewportWidth').textContent = window.innerWidth + 'px';
+            document.getElementById('viewportHeight').textContent = window.innerHeight + 'px';
+            document.getElementById('pixelRatio').textContent = window.devicePixelRatio;
+            document.getElementById('orientation').textContent =
+                window.innerWidth > window.innerHeight ? 'Landscape' : 'Portrait';
+        }
+
+        // Update on load
+        updateDeviceInfo();
+
+        // Update on resize
+        window.addEventListener('resize', updateDeviceInfo);
+
+        // Update on orientation change
+        window.addEventListener('orientationchange', function () {
+            setTimeout(updateDeviceInfo, 100);
+        });
+    </script>
+</body>
+
+</html>
